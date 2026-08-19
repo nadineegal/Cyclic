@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cyclic">
+<meta name="description" content="Plan your life around your cycle. Local, private, offline.">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>CYCLIC — Plan with your body, not against it</title>
+<noscript><style>.app{display:none}</style></noscript>
+<style>
+:root{
+  --bg:#F7F4EF;
+  --surface:#FFFDF9;
+  --surface-2:#F2EEE7;
+  --ink:#1B1917;
+  --ink-2:#4A443D;
+  --muted:#8B837A;
+  --line:#E4DDD2;
+  --line-soft:#EFE9E0;
+
+  /* Status palette — always shipped with a text label and a distinct bar shape,
+     never colour alone (red/green pairs are unreliable for colour-blind readers). */
+  --clay:#A8503C;      /* menstruation */
+  --amber:#B07A18;     /* pms / low window */
+  --sage:#55803B;      /* glow / high window */
+  --blue:#2A6E9E;      /* travel */
+  --slate:#5A5750;     /* business (neutral) */
+  --plum:#7E5468;      /* ovulation */
+  --viz:#4A443D;       /* single-hue sequential for small-multiple charts */
+
+  --ok:#55803B;
+  --warn:#B07A18;
+  --bad:#A8503C;
+
+  --r:14px;
+  --r-sm:9px;
+  --shadow:0 1px 2px rgba(27,25,23,.04), 0 8px 24px -12px rgba(27,25,23,.14);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-text-size-adjust:100%;
+}
+/* launched from the home screen: no browser chrome, so keep clear of the status bar */
+@media all and (display-mode:standalone){ body{padding-top:max(12px,env(safe-area-inset-top))} }
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none;padding:0}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+
+/* ---------- shell ---------- */
+.app{max-width:1120px;margin:0 auto;padding:0 20px 120px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0 18px;gap:16px;
+}
+.brand{display:flex;align-items:baseline;gap:12px;min-width:0}
+.brand .logo{
+  font-family:var(--serif);font-size:23px;letter-spacing:.24em;
+  text-transform:uppercase;font-weight:400;
+}
+.brand .slogan{color:var(--muted);font-size:12.5px;letter-spacing:.02em}
+@media(max-width:720px){.brand .slogan{display:none}}
+
+.nav{display:flex;gap:2px;background:var(--surface-2);padding:3px;border-radius:11px}
+.nav button{
+  padding:7px 14px;border-radius:8px;font-size:13.5px;color:var(--ink-2);
+  white-space:nowrap;transition:background .15s,color .15s;
+}
+.nav button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(27,25,23,.07);font-weight:550}
+@media(max-width:720px){
+  .app{padding:0 14px 96px}
+  .nav{
+    position:fixed;left:10px;right:10px;bottom:10px;z-index:60;
+    justify-content:space-between;background:rgba(255,253,249,.93);
+    backdrop-filter:blur(14px);border:1px solid var(--line);
+    box-shadow:var(--shadow);padding:5px;
+  }
+  .nav button{flex:1;text-align:center;padding:9px 4px;font-size:12px}
+}
+
+/* ---------- primitives ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:20px;box-shadow:var(--shadow);
+}
+.card.flat{box-shadow:none}
+.grid{display:grid;gap:16px}
+.eyebrow{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;
+}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
+hr.sep{border:none;border-top:1px solid var(--line-soft);margin:18px 0}
+
+.btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:9px;
+  padding:8px 14px;font-size:13.5px;transition:background .15s,border-color .15s;
+}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--ink);color:#FBF8F3;border-color:var(--ink)}
+.btn.primary:hover{background:#000}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:7px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn.danger{color:var(--clay);border-color:#E8D5CF}
+
+input[type=text],input[type=date],input[type=number],select,textarea{
+  width:100%;background:var(--surface);border:1px solid var(--line);
+  border-radius:9px;padding:9px 11px;font-size:14px;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--ink-2)}
+label.fld{display:block}
+label.fld > span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;font-size:12.5px;background:var(--surface);
+}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+
+.pill{
+  display:inline-block;padding:3px 9px;border-radius:999px;
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+}
+.pill.menstrual{background:#F4E7E3;color:#8E4335}
+.pill.follicular{background:#E9EFE6;color:#41603A}
+.pill.ovulation{background:#F1E8EE;color:#71455C}
+.pill.luteal{background:#EDEBE6;color:#5A554C}
+.pill.pms{background:#F6EDDD;color:#8A6220}
+
+.note{
+  border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;line-height:1.5;
+  border:1px solid var(--line);background:var(--surface-2);
+}
+.note.warn{background:#FBF3E4;border-color:#EEDFC2;color:#7A5715}
+.note.good{background:#EDF2EA;border-color:#D9E4D4;color:#3F5C38}
+.note.alert{background:#FAEDEA;border-color:#EED8D1;color:#8E4335}
+.note b{font-weight:600}
+
+/* ---------- scores ---------- */
+.scores{display:grid;gap:11px}
+.score{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.score .lbl{font-size:13.5px;color:var(--ink-2)}
+.score .lbl em{font-style:normal;color:var(--muted);font-size:11.5px}
+.dots{display:flex;gap:4px}
+.dots i{
+  width:9px;height:9px;border-radius:50%;
+  border:1.4px solid var(--line);display:block;
+}
+.dots i.f{background:var(--ink);border-color:var(--ink)}
+.dots.c-sage i.f{background:var(--sage);border-color:var(--sage)}
+.dots.c-amber i.f{background:var(--amber);border-color:var(--amber)}
+.dots.c-clay i.f{background:var(--clay);border-color:var(--clay)}
+.dots.c-blue i.f{background:var(--blue);border-color:var(--blue)}
+.dots.c-plum i.f{background:var(--plum);border-color:var(--plum)}
+
+/* ---------- today ---------- */
+.today-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 20px;margin-bottom:4px}
+.daynum{font-family:var(--serif);font-size:46px;line-height:1;letter-spacing:-.02em}
+.daynum small{font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-left:2px}
+.datetxt{font-family:var(--serif);font-size:22px;color:var(--ink-2)}
+.phaseline{font-size:14px;color:var(--ink-2);margin-top:9px}
+
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.strip .d{
+  border:1px solid var(--line);border-radius:11px;padding:9px 4px 10px;
+  text-align:center;background:var(--surface);
+}
+.strip .d.now{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.strip .d .dow{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.strip .d .dd{font-family:var(--serif);font-size:17px;margin:2px 0 3px}
+.strip .d .cd{font-size:10px;color:var(--muted)}
+.strip .d .tr{font-size:14px;line-height:1.1;margin-top:4px}
+.strip .d .bar{height:3px;border-radius:2px;margin:6px 3px 0;background:var(--line)}
+
+/* ---------- calendar ---------- */
+.calbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px}
+.calnav{display:flex;align-items:center;gap:8px}
+.calnav .m{font-family:var(--serif);font-size:21px;min-width:190px}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+.layer{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted);
+  background:var(--surface);user-select:none;
+}
+.layer .sw{width:9px;height:9px;border-radius:3px;background:var(--line)}
+.layer.on{color:var(--ink);border-color:var(--ink-2)}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .hd{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
+.cell{
+  position:relative;min-height:88px;border:1px solid var(--line);border-radius:11px;
+  background:var(--surface);padding:7px 8px 6px;text-align:left;overflow:hidden;
+  display:flex;flex-direction:column;gap:3px;transition:border-color .12s;
+}
+.cell:hover{border-color:var(--ink-2)}
+.cell.out{opacity:.38}
+.cell.today{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cell .n{font-family:var(--serif);font-size:16px;line-height:1}
+.cell .cd{font-size:10px;color:var(--muted);letter-spacing:.02em}
+.cell .stars{font-size:10px;letter-spacing:.5px;color:var(--ink-2);margin-top:auto}
+/* Layer bar: colour AND shape differ, so the state is readable without colour. */
+.cell .lay{position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent}
+.cell .lay.l-menstruation{background:var(--clay)}
+.cell .lay.l-pms{background:repeating-linear-gradient(180deg,var(--amber) 0 4px,transparent 4px 8px)}
+.cell .lay.l-glow{background:linear-gradient(180deg,var(--sage) 0 34%,transparent 34%)}
+.layer .sw.s-menstruation{border-radius:2px}
+.layer .sw.s-pms{background:repeating-linear-gradient(180deg,var(--amber) 0 2px,transparent 2px 4px) !important}
+.layer .sw.s-glow{background:linear-gradient(180deg,var(--sage) 0 40%,var(--line) 40%) !important}
+.cell .evs{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.cell .evs i{width:6px;height:6px;border-radius:50%;display:block}
+.cell .trip{
+  font-size:10px;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media(max-width:640px){
+  .cell{min-height:62px;padding:5px 4px 4px;border-radius:9px}
+  .cell .n{font-size:13.5px}
+  .cell .cd,.cell .trip{font-size:9px;white-space:nowrap;overflow:hidden}
+  .cell .stars{font-size:9px}
+  .cal{gap:4px}
+  .layer{font-size:11px;padding:3px 8px}
+  .calnav .m{font-size:18px;min-width:140px}
+}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(27,25,23,.28);z-index:80;opacity:0;pointer-events:none;transition:opacity .18s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);z-index:90;
+  background:var(--bg);border-left:1px solid var(--line);
+  transform:translateX(100%);transition:transform .22s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+.drawer .db{overflow-y:auto;padding:18px 20px 40px;display:grid;gap:16px}
+@media(max-width:520px){
+  .drawer{top:auto;height:90vh;width:100%;border-left:none;border-top:1px solid var(--line);
+    border-radius:18px 18px 0 0;transform:translateY(100%)}
+  .drawer.on{transform:none}
+}
+
+.slider{display:grid;grid-template-columns:96px 1fr 22px;align-items:center;gap:10px}
+.slider .lbl{font-size:12.5px;color:var(--ink-2)}
+.slider .val{font-family:var(--serif);font-size:15px;text-align:right}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;padding:0;border:none;
+}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;
+  background:var(--surface);border:1.5px solid var(--ink);margin-top:-7px;
+}
+input[type=range]::-moz-range-track{height:3px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--surface);border:1.5px solid var(--ink)}
+
+.symp{display:flex;flex-wrap:wrap;gap:6px}
+.symp label{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;font-size:12.5px;background:var(--surface);cursor:pointer;
+}
+.symp label.on{background:var(--ink);color:#FBF8F3;border-color:var(--ink)}
+.symp input{display:none}
+
+/* ---------- lists ---------- */
+.row{
+  display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);
+}
+.row:last-child{border-bottom:none}
+.row .grow{flex:1;min-width:0}
+.row .ttl{font-size:14px}
+.row .sub{font-size:12px;color:var(--muted)}
+.tag{
+  font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap;
+}
+
+/* ---------- trips ---------- */
+.tripgrid{display:grid;gap:8px}
+.tday{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  display:grid;grid-template-columns:120px 1fr auto;gap:12px;padding:11px 13px;align-items:flex-start;
+}
+@media(max-width:700px){.tday{grid-template-columns:1fr;gap:8px}}
+.tday.warn{border-color:#EBD9B6;background:#FDF8EE}
+.tday.good{border-color:#DCE5D7}
+.tday .dcol .dt{font-family:var(--serif);font-size:16px}
+.tday .dcol .meta{font-size:11.5px;color:var(--muted)}
+.tday .acts{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}
+.act{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+  border-radius:8px;padding:4px 9px;font-size:12.5px;background:var(--surface);cursor:grab;
+}
+.act.dragging{opacity:.4}
+.act .x{color:var(--muted);font-size:14px;line-height:1}
+.act .fit{width:6px;height:6px;border-radius:50%}
+.tday.drop{outline:2px dashed var(--ink-2);outline-offset:2px}
+.tday .rcol{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.tday .rcol .st{font-size:12px;letter-spacing:1px;color:var(--ink-2);display:block}
+
+/* ---------- insights ---------- */
+.bars{display:grid;gap:5px}
+.barrow{display:grid;grid-template-columns:54px 1fr;gap:9px;align-items:center;font-size:11.5px;color:var(--muted)}
+.barrow .track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;position:relative}
+.barrow .fillb{height:100%;border-radius:4px;background:var(--ink-2)}
+
+/* small multiples: one series each, so colour carries no identity — the caption does */
+.sparkfig{margin:0 0 18px}
+.sparkfig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.sparkfig figcaption .lb{font-size:13px;font-weight:600}
+.spark{display:block;width:100%;height:auto;overflow:visible}
+.sparkfig .axis{display:flex;justify-content:space-between;margin-top:2px}
+
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.stat .s{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:var(--surface)}
+.stat .s .v{font-family:var(--serif);font-size:24px;line-height:1.1}
+.stat .s .k{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* ---------- misc ---------- */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:200;
+  background:var(--ink);color:#FBF8F3;padding:10px 16px;border-radius:10px;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:var(--shadow);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;padding:34px 20px;color:var(--muted);font-size:13.5px}
+.empty .big{font-family:var(--serif);font-size:19px;color:var(--ink-2);margin-bottom:6px}
+.banner{
+  border:1px solid #EEDFC2;background:#FBF3E4;color:#7A5715;border-radius:var(--r-sm);
+  padding:10px 13px;font-size:12.5px;margin-bottom:14px;
+}
+.hide{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:560px;margin:14vh auto;padding:28px;font-family:Georgia,serif;text-align:center;color:#1B1917">
+    <div style="letter-spacing:.24em;text-transform:uppercase;font-size:20px;margin-bottom:18px">Cyclic</div>
+    <p style="font-size:15px;line-height:1.6">This page builds itself with JavaScript, and JavaScript is switched off here.</p>
+    <p style="font-size:14px;line-height:1.6;color:#8B837A">On an iPhone this usually means the file was tapped inside the Files app, which only shows a preview and does not run scripts. Open it in a real browser — or from the home-screen icon — and it will work.</p>
+  </div>
+</noscript>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">Cyclic</span>
+      <span class="slogan">Plan with your body, not against it.</span>
+    </div>
+    <nav class="nav" id="nav"></nav>
+  </header>
+  <div id="banner"></div>
+  <main id="view"></main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================================================================
+   CYCLIC — single-file local app. No network, no tracking.
+   All data lives in this browser (localStorage) unless you export it.
+   =================================================================== */
+"use strict";
+
+/* ---------------- date helpers ---------------- */
+const D = {
+  parse(s){ const [y,m,d]=String(s).split("-").map(Number); return new Date(y,m-1,d,12,0,0); },
+  key(dt){ return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0"); },
+  add(s,n){ const dt=D.parse(s); dt.setDate(dt.getDate()+n); return D.key(dt); },
+  diff(a,b){ return Math.round((D.parse(b)-D.parse(a))/86400000); },
+  today(){ return D.key(new Date()); },
+  dow(s){ return (D.parse(s).getDay()+6)%7; },                 // 0 = Monday
+  fmt(s,o){ return D.parse(s).toLocaleDateString("en-GB", o||{day:"numeric",month:"long"}); },
+  fmtShort(s){ return D.parse(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"}); },
+  month(s){ return D.parse(s).toLocaleDateString("en-GB",{month:"long",year:"numeric"}); },
+  valid(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(D.parse(s)); }
+};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const round=(v,n=0)=>{const p=Math.pow(10,n);return Math.round(v*p)/p;};
+
+/* ---------------- storage ---------------- */
+const KEY="cyclic.v1";
+let storageOK=true;
+
+const SEED = {
+  version:1,
+  settings:{ bleedDays:5, lutealDays:14, pmsDays:5, assumedLength:28, firstWeekday:1 },
+  periods:[],
+  checkins:{},
+  events:[],
+  trips:[],
+  layers:{ menstruation:true, pms:true, glow:true, travel:true, business:true, decisions:true }
+};
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(!raw) return structuredClone(SEED);
+    const d=JSON.parse(raw);
+    return Object.assign(structuredClone(SEED), d,
+      { settings:Object.assign({}, SEED.settings, d.settings||{}),
+        layers:Object.assign({}, SEED.layers, d.layers||{}) });
+  }catch(e){
+    if(e && (e.name==="SecurityError"||e.name==="QuotaExceededError")) storageOK=false;
+    return structuredClone(SEED);
+  }
+}
+let S;
+try{ S=load(); }catch(e){ storageOK=false; S=structuredClone(SEED); }
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch(e){ storageOK=false; renderBanner(); }
+}
+
+/* ---------------- cycle engine ---------------- */
+
+// Weighted mean of past cycle lengths — recent cycles count more.
+function cycleLengths(){
+  const p=[...S.periods].filter(D.valid).sort();
+  const out=[];
+  for(let i=1;i<p.length;i++){
+    const n=D.diff(p[i-1],p[i]);
+    if(n>=15 && n<=60) out.push(n);
+  }
+  return out;
+}
+function predictedLength(){
+  const L=cycleLengths();
+  if(!L.length) return clamp(Number(S.settings.assumedLength)||28,19,45);
+  const use=L.slice(-6);
+  let num=0,den=0;
+  use.forEach((v,i)=>{ const w=i+1; num+=v*w; den+=w; });
+  return clamp(Math.round(num/den), 19, 45);
+}
+
+// Every cycle start we know about, plus projections forward and backward.
+function boundaries(){
+  const p=[...S.periods].filter(D.valid).sort();
+  if(!p.length){ const t=D.today(); return [t]; }
+  const L=predictedLength();
+  const out=[...p];
+  let last=p[p.length-1];
+  for(let i=0;i<40;i++){ last=D.add(last,L); out.push(last); }
+  let first=p[0];
+  for(let i=0;i<12;i++){ first=D.add(first,-L); out.unshift(first); }
+  return out;
+}
+let _bcache=null, _bkey="";
+function bnds(){
+  const k=S.periods.join(",");
+  if(_bkey!==k || !_bcache){ _bkey=k; _bcache=boundaries(); }
+  return _bcache;
+}
+function invalidate(){ _bcache=null; }
+
+function cycleInfo(date){
+  const b=bnds();
+  let i=0;
+  for(let k=0;k<b.length;k++){ if(b[k]<=date) i=k; else break; }
+  const start=b[i], next=b[i+1] || D.add(start, predictedLength());
+  const len=D.diff(start,next);
+  const day=D.diff(start,date)+1;
+  const dtp=D.diff(date,next);                                  // days until next period
+  const ov=clamp(len-S.settings.lutealDays, 7, len-6);           // ovulation day of cycle
+  const known=S.periods.includes(start);
+  let phase;
+  if(day<=S.settings.bleedDays) phase="menstrual";
+  else if(day>=ov-2 && day<=ov+1) phase="ovulation";
+  else if(dtp>=1 && dtp<=S.settings.pmsDays) phase="pms";
+  else if(day<ov) phase="follicular";
+  else phase="luteal";
+  return {date,start,next,len,day,dtp,ov,phase,known,
+          p1:clamp((day-1)/Math.max(1,ov-1),0,1),
+          p2:clamp((day-ov)/Math.max(1,len-ov),0,1)};
+}
+
+const PHASE_LABEL={menstrual:"Menstruation",follicular:"Follicular",ovulation:"Ovulation",luteal:"Luteal",pms:"PMS window"};
+
+// piecewise-linear curve over control points [[x,y],...]
+function curve(pts,x){
+  if(x<=pts[0][0]) return pts[0][1];
+  for(let i=1;i<pts.length;i++){
+    if(x<=pts[i][0]){
+      const [x0,y0]=pts[i-1],[x1,y1]=pts[i];
+      const t=(x-x0)/((x1-x0)||1);
+      return y0+(y1-y0)*t;
+    }
+  }
+  return pts[pts.length-1][1];
+}
+
+// Baseline physiology curves. Pre-ovulatory arc uses p1, post-ovulatory uses p2.
+const CURVES={
+  energy:{
+    pre:[[0,28],[.10,34],[.30,58],[.55,76],[.80,88],[1,93]],
+    post:[[0,93],[.12,86],[.32,77],[.55,66],[.75,52],[.90,39],[1,31]]
+  },
+  clarity:{
+    pre:[[0,36],[.12,46],[.35,66],[.65,85],[1,94]],
+    post:[[0,94],[.18,85],[.45,72],[.70,57],[.88,44],[1,38]]
+  },
+  social:{
+    pre:[[0,30],[.15,43],[.45,66],[.75,87],[1,95]],
+    post:[[0,94],[.18,83],[.48,66],[.75,50],[.92,38],[1,34]]
+  },
+  water:{ // higher = more retention
+    pre:[[0,58],[.14,36],[.35,23],[.65,20],[1,27]],
+    post:[[0,28],[.28,40],[.58,60],[.82,79],[1,86]]
+  },
+  stability:{
+    pre:[[0,42],[.14,54],[.38,72],[.70,88],[1,92]],
+    post:[[0,91],[.18,84],[.45,70],[.72,52],[.90,40],[1,35]]
+  }
+};
+const METRICS=["energy","clarity","social","water","stability"];
+
+function baseline(ci){
+  const o={};
+  for(const m of METRICS){
+    o[m]= ci.day<=ci.ov ? curve(CURVES[m].pre, ci.p1) : curve(CURVES[m].post, ci.p2);
+  }
+  // menstruation itself: energy dips hardest on day 1–2, retention releases
+  if(ci.phase==="menstrual"){
+    const k=clamp((ci.day-1)/Math.max(1,S.settings.bleedDays-1),0,1);
+    o.energy=Math.min(o.energy, 26+30*k);
+    o.social=Math.min(o.social, 30+28*k);
+    o.water=Math.max(20, 62-38*k);
+    o.stability=Math.max(o.stability, 40+22*k);
+  }
+  for(const m of METRICS) o[m]=clamp(o[m],2,99);
+  return o;
+}
+
+/* ---- personal layer: learn deviations from baseline, bucketed by cycle position ---- */
+const BINS=12;
+function binOf(ci){ return clamp(Math.floor(((ci.day-1)/Math.max(1,ci.len))*BINS),0,BINS-1); }
+function to100(v){ return (clamp(v,1,5)-1)/4*100; }
+
+function checkinMetrics(c){
+  return {
+    energy:to100(c.energy),
+    clarity:to100(c.focus),
+    social:to100(c.social),
+    water:to100(c.water),
+    stability:clamp((to100(c.mood)+(100-to100(c.anxiety)))/2,0,100)
+  };
+}
+
+let _pcache=null,_pkey="";
+function personal(){
+  const k=JSON.stringify(Object.keys(S.checkins).sort())+"|"+S.periods.join(",");
+  if(_pkey===k && _pcache) return _pcache;
+  const acc={};
+  for(const m of METRICS) acc[m]=Array.from({length:BINS},()=>[]);
+  for(const [date,c] of Object.entries(S.checkins)){
+    if(!D.valid(date)) continue;
+    const ci=cycleInfo(date), base=baseline(ci), got=checkinMetrics(c), b=binOf(ci);
+    for(const m of METRICS) acc[m][b].push(got[m]-base[m]);
+  }
+  const delta={},count={};
+  for(const m of METRICS){
+    delta[m]=[];count[m]=[];
+    for(let b=0;b<BINS;b++){
+      const arr=acc[m][b];
+      // borrow a little from neighbouring bins so sparse data still smooths
+      const nb=[...arr, ...(acc[m][(b-1+BINS)%BINS]||[]).map(v=>v*.5), ...(acc[m][(b+1)%BINS]||[]).map(v=>v*.5)];
+      const n=arr.length;
+      const mean=nb.length? nb.reduce((s,v)=>s+v,0)/nb.length : 0;
+      delta[m].push(mean); count[m].push(n);
+    }
+  }
+  _pkey=k;_pcache={delta,count,total:Object.keys(S.checkins).length};
+  return _pcache;
+}
+function resetPersonal(){ _pcache=null; }
+
+function scores(date){
+  const ci=cycleInfo(date), base=baseline(ci), P=personal(), b=binOf(ci), o={};
+  for(const m of METRICS){
+    const n=P.count[m][b]||0;
+    const conf=n/(n+2);                    // 1 obs → .33, 3 → .60, 6 → .75
+    o[m]=clamp(base[m]+P.delta[m][b]*conf, 2, 99);
+  }
+  o.comfort=100-o.water;
+  o.cycle=ci;
+  o.overall=(o.energy*.28+o.clarity*.27+o.social*.15+o.stability*.20+o.comfort*.10);
+  o.personalised=METRICS.some(m=>(P.count[m][b]||0)>0);
+  return o;
+}
+const toDots=v=>clamp(Math.round(v/20),0,5);
+const stars=v=> v>=74?3 : v>=60?2 : v>=47?1 : 0;
+const starStr=v=>{const n=stars(v);return n===0?"⚠":"★".repeat(n)+"☆".repeat(3-n);};
+
+/* ---- activity / event types ---- */
+const TYPES={
+  deep_work:    {label:"Deep work",            w:{clarity:.55,energy:.30,stability:.15}, color:"var(--slate)"},
+  decision:     {label:"Important decision",   w:{clarity:.40,stability:.40,energy:.20},  color:"var(--slate)"},
+  negotiation:  {label:"Negotiation",          w:{stability:.35,clarity:.30,social:.20,energy:.15}, color:"var(--slate)"},
+  financial:    {label:"Financial decision",   w:{clarity:.50,stability:.35,energy:.15},  color:"var(--slate)"},
+  difficult:    {label:"Difficult conversation",w:{stability:.60,social:.20,clarity:.20}, color:"var(--clay)"},
+  creative:     {label:"Creative work",        w:{clarity:.30,stability:.25,energy:.25,social:.20}, color:"var(--plum)"},
+  social:       {label:"Social",               w:{social:.60,energy:.30,stability:.10},   color:"var(--plum)"},
+  intense:      {label:"Intense activity",     w:{energy:.70,comfort:.30},                color:"var(--sage)"},
+  travel:       {label:"Travel / transfer",    w:{energy:.55,stability:.25,comfort:.20},  color:"var(--blue)"},
+  admin:        {label:"Admin",                w:{clarity:.40,energy:.35,stability:.25},  color:"var(--muted)"},
+  slow:         {label:"Slow day",             w:null,                                    color:"var(--muted)"}
+};
+const BUSINESS_TYPES=["deep_work","decision","negotiation","financial","difficult","admin"];
+const DECISION_TYPES=["decision","negotiation","financial","difficult"];
+
+function fit(type,s){
+  const t=TYPES[type]; if(!t||!t.w) return 100;
+  let v=0; for(const [k,w] of Object.entries(t.w)) v+=(s[k]??50)*w;
+  return v;
+}
+function fitLabel(v){ return v>=74?"great" : v>=60?"good" : v>=47?"okay" : "difficult"; }
+function fitColor(v){ return v>=74?"var(--sage)" : v>=60?"var(--ink-2)" : v>=47?"var(--amber)" : "var(--clay)"; }
+
+/* ---- "today looks like a good day for" ---- */
+function goodFor(s){
+  const out=[];
+  if(s.clarity>=68 && s.energy>=55) out.push("deep work");
+  if(s.clarity>=70 && s.stability>=68) out.push("important decisions");
+  if(s.energy>=70 && s.comfort>=55) out.push("intense activities");
+  if(s.social>=65) out.push("social plans");
+  if(s.clarity>=60 && s.social>=55 && s.stability>=60) out.push("negotiations");
+  if(s.energy>=50 && s.clarity>=55 && s.stability>=55) out.push("creative work");
+  if(out.length<2){
+    if(s.energy<50) out.push("lighter days & recovery");
+    if(s.clarity>=45 && s.energy<60) out.push("admin & routine tasks");
+    if(s.social<50) out.push("solo time");
+  }
+  return [...new Set(out)].slice(0,4);
+}
+function careFor(s){
+  const out=[];
+  if(s.stability<50) out.push("big decisions & difficult conversations");
+  if(s.energy<45) out.push("long, physically demanding plans");
+  if(s.comfort<40) out.push("tight clothes, salt, long flights");
+  if(s.social<45) out.push("crowded or draining social plans");
+  return out.slice(0,3);
+}
+</script>
+<script>
+/* ===================================================================
+   UI
+   =================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VIEWS=[["today","Today"],["calendar","Calendar"],["trips","Trips"],["insights","My Pattern"],["settings","Settings"]];
+let route="today";
+let calMonth=D.today().slice(0,7);
+let openTrip=(S.trips[0]||{}).id||null;
+let drawerDate=null;
+
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),2200);
+}
+function renderBanner(){
+  $("#banner").innerHTML = storageOK ? "" :
+    '<div class="banner">This browser is blocking local storage for files opened directly from disk, so changes will be lost when you close the tab. Use <b>Settings → Export</b> to keep your data, or serve the file from a local web server.</div>';
+}
+function renderNav(){
+  $("#nav").innerHTML=VIEWS.map(([k,l])=>
+    `<button data-route="${k}" class="${route===k?"on":""}">${l}</button>`).join("");
+}
+function go(r){ route=r; closeDay(); render(); window.scrollTo({top:0}); }
+
+function dotsRow(label,val,color,hint){
+  const n=toDots(val);
+  return `<div class="score">
+    <div class="lbl">${label}${hint?` <em>${hint}</em>`:""}</div>
+    <div class="dots c-${color}">${Array.from({length:5},(_,i)=>`<i class="${i<n?"f":""}"></i>`).join("")}</div>
+  </div>`;
+}
+function scoreBlock(s){
+  return `<div class="scores">
+    ${dotsRow("Energy",s.energy,"sage")}
+    ${dotsRow("Mental clarity",s.clarity,"sage")}
+    ${dotsRow("Social",s.social,"plum")}
+    ${dotsRow("Emotional stability",s.stability,"blue")}
+    ${dotsRow("Water retention",s.water,"amber")}
+  </div>`;
+}
+
+/* ---------------- TODAY ---------------- */
+function whatToWatch(t){
+  const s=scores(t), ci=s.cycle, out=[];
+  if(ci.phase==="menstrual"){
+    out.push({k:"alert",h:`Day ${ci.day} of your period.`,b:`Your next period is expected around <b>${D.fmt(ci.next)}</b>.`});
+  }else if(ci.phase==="pms"){
+    out.push({k:"warn",h:"You are in your predicted PMS window.",b:`Period expected in <b>${ci.dtp} day${ci.dtp===1?"":"s"}</b>, around ${D.fmt(ci.next)}. This is where your energy and patience are usually thinnest — worth protecting the calendar.`});
+  }else{
+    const pmsStart=D.add(ci.next,-S.settings.pmsDays);
+    const inDays=D.diff(t,pmsStart);
+    if(inDays>0) out.push({k:"",h:`Your PMS window is likely to begin in ~${inDays} day${inDays===1?"":"s"}.`,b:`Around ${D.fmt(pmsStart)}. Period expected ${D.fmt(ci.next)}.`});
+  }
+  if(ci.phase==="ovulation") out.push({k:"good",h:"Ovulation window.",b:"Typically your peak for energy, clarity and social bandwidth."});
+  else if(ci.day<ci.ov-2 && ci.day>S.settings.bleedDays){
+    const d=ci.ov-ci.day;
+    out.push({k:"",h:`Ovulation predicted in ~${d} day${d===1?"":"s"}`,b:`around cycle day ${ci.ov} (${D.fmt(D.add(ci.start,ci.ov-1))}).`});
+  }
+  return out;
+}
+function forecastStrip(from){
+  const days=Array.from({length:7},(_,i)=>D.add(from,i-1));
+  return `<div class="strip">${days.map(d=>{
+    const s=scores(d), ci=s.cycle;
+    const prev=scores(D.add(d,-1)).overall;
+    const tr=s.overall-prev>3?"↑":s.overall-prev<-3?"↓":"→";
+    const col=ci.phase==="menstrual"?"var(--clay)":ci.phase==="pms"?"var(--amber)":s.overall>=72?"var(--sage)":"var(--line)";
+    return `<button class="d ${d===D.today()?"now":""}" data-day="${d}">
+      <div class="dow">${D.parse(d).toLocaleDateString("en-GB",{weekday:"short"})}</div>
+      <div class="dd">${D.parse(d).getDate()}</div>
+      <div class="cd">d${ci.day}</div>
+      <div class="tr">${tr}</div>
+      <div class="bar" style="background:${col}"></div>
+    </button>`;
+  }).join("")}</div>`;
+}
+function upcomingFlags(from,days){
+  const out=[];
+  for(const e of S.events){
+    if(e.date>=from && D.diff(from,e.date)<=days){
+      const s=scores(e.date), f=fit(e.type,s);
+      out.push({date:e.date,title:e.title,type:e.type,f,src:"event"});
+    }
+  }
+  for(const tr of S.trips) for(const a of tr.activities||[]){
+    if(a.date>=from && D.diff(from,a.date)<=days){
+      const s=scores(a.date), f=fit(a.type,s);
+      out.push({date:a.date,title:a.title,type:a.type,f,src:tr.name});
+    }
+  }
+  return out.sort((a,b)=>a.date.localeCompare(b.date)||a.f-b.f);
+}
+
+function viewToday(){
+  const t=D.today(), s=scores(t), ci=s.cycle;
+  const good=goodFor(s), care=careFor(s);
+  const watch=whatToWatch(t);
+  const hasCheckin=!!S.checkins[t];
+  const flags=upcomingFlags(t,21);
+  const risky=flags.filter(f=>f.f<52).slice(0,4);
+
+  return `
+  <div class="grid" style="gap:16px">
+    <section class="card">
+      <div class="today-head">
+        <div>
+          <div class="daynum">Day ${ci.day}<small> · ${D.fmt(t,{day:"numeric",month:"long"}).toUpperCase()}</small></div>
+          <div class="phaseline">
+            <span class="pill ${ci.phase}">${PHASE_LABEL[ci.phase]}</span>
+            &nbsp;<span class="muted">${phaseNarrative(ci)}</span>
+          </div>
+        </div>
+      </div>
+      <hr class="sep">
+      <div class="two">
+        <div>
+          <div class="eyebrow" style="margin-bottom:12px">How you are likely to feel</div>
+          ${scoreBlock(s)}
+          <div class="tiny muted" style="margin-top:12px">
+            ${s.personalised?"Adjusted to your own check-ins for this part of the cycle.":"Baseline model — it starts adapting once you log a few evening check-ins."}
+          </div>
+        </div>
+        <div class="grid" style="gap:12px;align-content:start">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px">Today looks like a good day for</div>
+            <div class="chips">${good.length?good.map(g=>`<span class="chip"><span class="dot" style="background:var(--sage)"></span>${g}</span>`).join(""):'<span class="muted small">A quiet day — nothing is standing out.</span>'}</div>
+          </div>
+          ${care.length?`<div>
+            <div class="eyebrow" style="margin-bottom:8px">Go gentle on</div>
+            <div class="chips">${care.map(g=>`<span class="chip"><span class="dot" style="background:var(--amber)"></span>${g}</span>`).join("")}</div>
+          </div>`:""}
+        </div>
+      </div>
+    </section>
+
+    ${watch.length?`<section class="grid" style="gap:10px">
+      ${watch.map(w=>`<div class="note ${w.k}"><b>${w.h}</b> ${w.b||""}</div>`).join("")}
+    </section>`:""}
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div class="eyebrow">Next seven days</div>
+        <button class="btn sm" data-route="calendar">Open calendar</button>
+      </div>
+      ${forecastStrip(t)}
+      <div class="tiny muted" style="margin-top:10px">Arrows show the direction your overall capacity is moving. Tap a day for detail.</div>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <div class="eyebrow" style="margin-bottom:12px">Evening check-in</div>
+        ${hasCheckin
+          ? `<div class="note good"><b>Logged for today.</b> Thanks — every entry sharpens the forecast.</div>
+             <div style="margin-top:12px"><button class="btn sm" data-day="${t}">Edit today's check-in</button></div>`
+          : `<p class="small muted" style="margin:0 0 12px">Twenty seconds. Six sliders. This is the only part of the app that actually makes it smarter.</p>
+             <button class="btn primary" data-day="${t}">Check in for today</button>`}
+      </section>
+      <section class="card">
+        <div class="eyebrow" style="margin-bottom:12px">Worth a second look</div>
+        ${risky.length? `<div>${risky.map(f=>`
+          <div class="row">
+            <div class="grow">
+              <div class="ttl">${esc(f.title)}</div>
+              <div class="sub">${D.fmt(f.date)} · ${TYPES[f.type]?.label||f.type}${f.src!=="event"?" · "+esc(f.src):""}</div>
+            </div>
+            <span class="tag" style="color:${fitColor(f.f)};border-color:currentColor">${fitLabel(f.f)}</span>
+          </div>`).join("")}</div>`
+          : `<p class="small muted" style="margin:0">Nothing in the next three weeks lands badly. Add plans in the calendar or a trip and they will be checked against your forecast.</p>`}
+      </section>
+    </div>
+  </div>`;
+}
+function phaseNarrative(ci){
+  switch(ci.phase){
+    case "menstrual": return `Cycle day ${ci.day} · next period expected ${D.fmt(ci.next)}`;
+    case "follicular": return `Follicular → ovulation approaching (~day ${ci.ov})`;
+    case "ovulation": return `Peak window · ${ci.dtp} days until your next period`;
+    case "luteal": return `Luteal · PMS window expected from day ${ci.len-S.settings.pmsDays+1}`;
+    case "pms": return `Period expected in ${ci.dtp} day${ci.dtp===1?"":"s"}`;
+  }
+  return "";
+}
+
+/* ---------------- CALENDAR ---------------- */
+const LAYERS=[
+  ["menstruation","Menstruation","var(--clay)"],
+  ["pms","PMS / low window","var(--amber)"],
+  ["glow","Glow / high window","var(--sage)"],
+  ["travel","Travel","var(--blue)"],
+  ["business","Business","var(--ink-2)"],
+  ["decisions","Important decisions","var(--ink-2)"]
+];
+function tripOn(date){ return S.trips.find(t=>date>=t.start&&date<=t.end); }
+function eventsOn(date){ return S.events.filter(e=>e.date===date); }
+function tripActs(date){
+  const out=[];
+  for(const t of S.trips) for(const a of t.activities||[]) if(a.date===date) out.push({...a,trip:t});
+  return out;
+}
+function cellLayer(date,s){
+  const ci=s.cycle, L=S.layers;
+  if(L.menstruation && ci.phase==="menstrual") return "l-menstruation";
+  if(L.pms && ci.phase==="pms") return "l-pms";
+  if(L.glow && s.overall>=72) return "l-glow";
+  return "";
+}
+function viewCalendar(){
+  const [Y,M]=calMonth.split("-").map(Number);
+  const first=`${calMonth}-01`;
+  const lead=D.dow(first);
+  const startCell=D.add(first,-lead);
+  const cells=Array.from({length:42},(_,i)=>D.add(startCell,i));
+  const dows=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const monthFlags=upcomingFlags(first,42).filter(f=>f.date.slice(0,7)===calMonth);
+
+  return `
+  <div class="grid" style="gap:16px">
+    <section class="card">
+      <div class="calbar">
+        <div class="calnav">
+          <button class="btn sm" data-mon="-1">‹</button>
+          <div class="m">${D.month(first)}</div>
+          <button class="btn sm" data-mon="1">›</button>
+          <button class="btn sm ghost" data-mon="0">Today</button>
+        </div>
+        <div class="layers">
+          ${LAYERS.map(([k,l,c])=>`<button class="layer ${S.layers[k]?"on":""}" data-layer="${k}">
+            <span class="sw s-${k}" style="background:${S.layers[k]?c:"var(--line)"}"></span>${l}</button>`).join("")}
+        </div>
+      </div>
+      <div class="cal">
+        ${dows.map(d=>`<div class="hd">${d}</div>`).join("")}
+        ${cells.map(d=>{
+          const s=scores(d), ci=s.cycle;
+          const out=D.parse(d).getMonth()!==M-1;
+          const tr=S.layers.travel?tripOn(d):null;
+          const evs=[...eventsOn(d),...(S.layers.travel?tripActs(d):[])];
+          const dots=evs.filter(e=>{
+            if(DECISION_TYPES.includes(e.type)) return S.layers.decisions;
+            if(BUSINESS_TYPES.includes(e.type)) return S.layers.business;
+            return true;
+          }).slice(0,5);
+          return `<button class="cell ${out?"out":""} ${d===D.today()?"today":""}" data-day="${d}"
+              title="${D.fmt(d)} · cycle day ${ci.day} · ${PHASE_LABEL[ci.phase]} · ${evs.length} plan${evs.length===1?"":"s"}">
+            <span class="lay ${cellLayer(d,s)}"></span>
+            <span class="n">${D.parse(d).getDate()}</span>
+            <span class="cd">d${ci.day}${ci.phase==="ovulation"?" · ov":""}</span>
+            ${tr?`<span class="trip">${tr.emoji||"✈"} ${esc(tr.name)}</span>`:""}
+            ${dots.length?`<span class="evs">${dots.map(()=>`<i style="background:var(--ink-2)"></i>`).join("")}</span>`:""}
+            <span class="stars" style="color:${stars(s.overall)===0?"var(--clay)":"var(--ink-2)"}">${starStr(s.overall)}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px">
+        <div class="eyebrow">Plans this month</div>
+        <button class="btn sm" data-newevent="1">+ Add plan</button>
+      </div>
+      ${monthFlags.length? monthFlags.map(f=>{
+        const alt=f.f<52?betterDayFor(f.type,f.date,14):null;
+        return `<div class="row">
+          <div class="grow">
+            <div class="ttl">${esc(f.title)} <span class="tag">${TYPES[f.type]?.label||f.type}</span></div>
+            <div class="sub">${D.fmt(f.date,{weekday:"short",day:"numeric",month:"long"})}${f.src!=="event"?" · "+esc(f.src):""}
+              ${alt?` · <b style="color:var(--amber)">consider ${D.fmt(alt.date)}</b>`:""}</div>
+          </div>
+          <span class="tag" style="color:${fitColor(f.f)};border-color:currentColor">${fitLabel(f.f)}</span>
+          <button class="btn sm ghost" data-day="${f.date}">Open</button>
+        </div>`;
+      }).join("") : `<div class="empty"><div class="big">Nothing planned yet</div>Add a plan and Cyclic will tell you whether the date suits you.</div>`}
+    </section>
+  </div>`;
+}
+// best nearby day for an activity type
+function betterDayFor(type,date,window){
+  const cur=fit(type,scores(date));
+  let best=null;
+  for(let i=-window;i<=window;i++){
+    if(i===0) continue;
+    const d=D.add(date,i);
+    if(d<D.today()) continue;
+    const f=fit(type,scores(d));
+    if(f>=62 && f>cur+8){
+      const score=f-Math.abs(i)*1.1;
+      if(!best||score>best.score) best={date:d,f,score,delta:i};
+    }
+  }
+  return best;
+}
+</script>
+<script>
+/* ---------------- TRIPS ---------------- */
+function tripDays(t){
+  const out=[]; let d=t.start;
+  let guard=0;
+  while(d<=t.end && guard++<400){ out.push(d); d=D.add(d,1); }
+  return out;
+}
+function rangesText(dates){
+  if(!dates.length) return "—";
+  const g=[]; let cur=[dates[0]];
+  for(let i=1;i<dates.length;i++){
+    if(D.diff(dates[i-1],dates[i])===1) cur.push(dates[i]);
+    else { g.push(cur); cur=[dates[i]]; }
+  }
+  g.push(cur);
+  return g.map(r=>r.length===1?D.fmtShort(r[0]):`${D.fmtShort(r[0])} – ${D.fmtShort(r[r.length-1])}`).join(", ");
+}
+function betterDayInTrip(t,type,date){
+  const days=tripDays(t);
+  const cur=fit(type,scores(date));
+  const load=d=>(t.activities||[]).filter(a=>a.date===d&&TYPES[a.type]?.w).length;
+  let best=null,fallback=null;
+  for(const d of days){
+    if(d===date) continue;
+    const f=fit(type,scores(d));
+    const sc=f-load(d)*6-Math.abs(D.diff(date,d))*1.2;
+    if(f>=62 && f>=cur+8){ if(!best||sc>best.sc) best={date:d,f,sc,relative:false}; }
+    else if(f>=cur+10){ if(!fallback||sc>fallback.sc) fallback={date:d,f,sc,relative:true}; }
+  }
+  return best||fallback;
+}
+function tripSummary(t){
+  const days=tripDays(t);
+  let intense=days.filter(d=>fit("intense",scores(d))>=68), relative=false;
+  if(!intense.length){
+    // nothing clears the bar — fall back to the best days available, labelled honestly
+    relative=true;
+    intense=[...days].sort((a,b)=>fit("intense",scores(b))-fit("intense",scores(a)))
+      .slice(0,Math.max(1,Math.round(days.length*0.3))).sort();
+  }
+  const low=days.filter(d=>{const s=scores(d);return s.cycle.phase==="pms"||s.cycle.phase==="menstrual"||fit("intense",s)<50;});
+  const slow=[...days].sort((a,b)=>scores(a).overall-scores(b).overall).slice(0,2).sort();
+  const startCi=cycleInfo(t.start), endCi=cycleInfo(t.end);
+  return {intense,low,slow,startCi,endCi,relative,lowShare:low.length/days.length};
+}
+// If most of the trip sits in a low window, moving single activities is the wrong fix.
+function tripShiftAdvice(t){
+  const days=tripDays(t);
+  const sum=tripSummary(t);
+  if(sum.lowShare<0.6 || days.length<3) return null;
+  const scoreOf=off=>days.reduce((s,d)=>s+scores(D.add(d,off)).overall,0)/days.length;
+  const now=scoreOf(0);
+  let best=null;
+  for(let off=-16;off<=16;off++){
+    if(off===0) continue;
+    if(D.add(t.start,off)<D.today()) continue;
+    const v=scoreOf(off);
+    const sc=v-Math.abs(off)*0.55;
+    if(!best||sc>best.sc) best={off,v,sc};
+  }
+  if(!best||best.v<now+6) return null;
+  return {off:best.off,gain:Math.round(best.v-now),newStart:D.add(t.start,best.off),newEnd:D.add(t.end,best.off),lowShare:sum.lowShare};
+}
+function viewTrips(){
+  const t=S.trips.find(x=>x.id===openTrip)||S.trips[0];
+  const list=S.trips.slice().sort((a,b)=>a.start.localeCompare(b.start));
+  return `
+  <div class="grid" style="gap:16px">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div class="eyebrow">My travel</div>
+        <button class="btn sm" data-newtrip="1">+ New trip</button>
+      </div>
+      ${list.length?`<div class="chips">${list.map(x=>{
+        const on=t&&x.id===t.id;
+        return `<button class="chip" data-opentrip="${x.id}" style="${on?"border-color:var(--ink);background:var(--surface-2)":""}">
+          ${x.emoji||"✈"} ${esc(x.name)} <span class="muted tiny">${D.fmtShort(x.start)}–${D.fmtShort(x.end)}</span></button>`;
+      }).join("")}</div>`:`<div class="empty"><div class="big">No trips yet</div>Add one and Cyclic will lay your cycle forecast over the itinerary.</div>`}
+      <div id="newtrip" class="hide" style="margin-top:14px">
+        <div class="grid" style="grid-template-columns:1.4fr .6fr 1fr 1fr auto;gap:10px;align-items:end">
+          <label class="fld"><span>Destination</span><input type="text" id="nt-name" placeholder="Jordan"></label>
+          <label class="fld"><span>Flag / icon</span><input type="text" id="nt-emoji" placeholder="🇯🇴" maxlength="4"></label>
+          <label class="fld"><span>From</span><input type="date" id="nt-start"></label>
+          <label class="fld"><span>To</span><input type="date" id="nt-end"></label>
+          <button class="btn primary" data-savetrip="1">Add</button>
+        </div>
+      </div>
+    </section>
+    ${t?tripDetail(t):""}
+  </div>`;
+}
+function tripDetail(t){
+  const sum=tripSummary(t);
+  const days=tripDays(t);
+  const shift=tripShiftAdvice(t);
+  const flagged=[];
+  for(const a of (t.activities||[])){
+    const f=fit(a.type,scores(a.date));
+    if(f<52) flagged.push({a,f,alt:betterDayInTrip(t,a.type,a.date)});
+  }
+  flagged.sort((a,b)=>a.f-b.f);
+  return `
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div>
+        <div class="datetxt">${t.emoji||"✈"} ${esc(t.name)}</div>
+        <div class="small muted">${D.fmt(t.start,{day:"numeric",month:"long"})} – ${D.fmt(t.end,{day:"numeric",month:"long",year:"numeric"})} ·
+          cycle day ${sum.startCi.day} → ${sum.endCi.day}</div>
+      </div>
+      <button class="btn sm danger" data-deltrip="${t.id}">Delete trip</button>
+    </div>
+    <hr class="sep">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <div class="note ${sum.relative?"":"good"}"><b>${sum.relative?"Best days available":"Best days for intensive activities"}</b><br>${rangesText(sum.intense)}
+        ${sum.relative?`<span class="tiny">— none of them are strong days; these are simply the least demanding to push through.</span>`:""}</div>
+      <div class="note warn"><b>Potentially lower energy</b><br>${rangesText(sum.low)}</div>
+      <div class="note"><b>Recommended slow days</b><br>${rangesText(sum.slow)}</div>
+    </div>
+    ${shift?`<div class="note alert" style="margin-top:14px">
+      <b>This whole trip sits in a low window.</b>
+      ${Math.round(shift.lowShare*100)}% of the days fall in your predicted PMS or period phase, so moving single activities around will not help much.
+      Shifting the trip by <b>${shift.off>0?"+":""}${shift.off} days</b> — ${D.fmt(shift.newStart)} to ${D.fmt(shift.newEnd)} — would land it on noticeably better days.
+      <button class="btn sm" style="margin-left:6px" data-shifttrip="${t.id}" data-off="${shift.off}">Shift the trip</button>
+    </div>`:""}
+    ${flagged.length?`<div class="grid" style="gap:8px;margin-top:14px">
+      ${flagged.length>3?`<div class="small muted">${flagged.length} activities land on days below your usual range. The three most demanding:</div>`:""}
+      ${flagged.slice(0,3).map(f=>`<div class="note warn">
+        <b>${D.fmt(f.a.date)} — ${esc(f.a.title)}</b><br>
+        ${warnText(f.a,f.f)}
+        ${f.alt?`<div style="margin-top:8px">Suggestion: move <b>${esc(f.a.title)}</b> to <b>${D.fmt(f.alt.date)}</b>${f.alt.relative?" — not a strong day either, but the best this trip offers":""} and keep ${D.fmt(f.a.date)} for something slower.
+          <button class="btn sm" style="margin-left:6px" data-move="${f.a.id}" data-to="${f.alt.date}" data-tripid="${t.id}">Move it</button></div>`:""}
+      </div>`).join("")}
+    </div>`:`<div class="note good" style="margin-top:14px"><b>The itinerary lines up well.</b> Nothing demanding lands on a predicted low day.</div>`}
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+      <div class="eyebrow">Itinerary</div>
+      <span class="tiny muted">Drag an activity onto another day to move it</span>
+    </div>
+    <div class="tripgrid">
+      ${days.map(d=>{
+        const s=scores(d), ci=s.cycle;
+        const acts=(t.activities||[]).filter(a=>a.date===d);
+        const worst=acts.length?Math.min(...acts.map(a=>fit(a.type,s))):null;
+        const cls=worst!==null&&worst<52?"warn":worst!==null&&worst>=74?"good":"";
+        return `<div class="tday ${cls}" data-dropday="${d}" data-tripid="${t.id}">
+          <div class="dcol">
+            <div class="dt">${D.parse(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</div>
+            <div class="meta">day ${ci.day} · ${PHASE_LABEL[ci.phase]}</div>
+          </div>
+          <div class="acts">
+            ${acts.map(a=>{
+              const f=fit(a.type,s);
+              return `<span class="act" draggable="true" data-actid="${a.id}" data-tripid="${t.id}"
+                title="${TYPES[a.type]?.label||a.type} — ${fitLabel(f)} fit (${Math.round(f)}/100)">
+                <span class="fit" style="background:${fitColor(f)}"></span>${esc(a.title)}
+                <button class="x" data-delact="${a.id}" data-tripid="${t.id}" aria-label="remove">×</button></span>`;
+            }).join("")}
+            <button class="btn sm ghost" data-addact="${d}" data-tripid="${t.id}">+ activity</button>
+          </div>
+          <div class="rcol">
+            <span class="st" style="color:${stars(s.overall)===0?"var(--clay)":"var(--ink-2)"}">${starStr(s.overall)}</span>
+            <span class="tiny">${fitLabel(s.overall)} day</span>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  </section>`;
+}
+function warnText(a,f){
+  const s=scores(a.date), ci=s.cycle;
+  const bits=[];
+  if(ci.phase==="pms") bits.push(`your predicted PMS window starts around ${D.fmt(D.add(ci.next,-S.settings.pmsDays))}`);
+  if(ci.phase==="menstrual") bits.push(`this is day ${ci.day} of your period`);
+  if(s.energy<45) bits.push("this is historically one of your lower-energy stretches");
+  if(s.stability<48) bits.push("your emotional steadiness usually dips here");
+  if(s.comfort<40) bits.push("water retention is usually at its highest around now");
+  const why=bits.slice(0,2);
+  return `Potentially difficult day for ${TYPES[a.type]?.label.toLowerCase()||"this"} — ${why.length?why.join(", and "):"the forecast is below your usual range"}.`;
+}
+
+/* ---------------- INSIGHTS ---------------- */
+function sparkRow(metric,label){
+  const L=predictedLength();
+  const start=cycleInfo(D.today()).start;
+  const vals=[];
+  for(let d=1;d<=L;d++) vals.push(scores(D.add(start,d-1))[metric]);
+  const peak=vals.indexOf(Math.max(...vals))+1, trough=vals.indexOf(Math.min(...vals))+1;
+  const ci=cycleInfo(D.today());
+  // change-over-time → line. y domain fixed 0–100 so rows stay comparable.
+  const W=720,H=88,PAD=8;
+  const X=i=>PAD+(i/(L-1))*(W-PAD*2);
+  const Y=v=>PAD+(1-v/100)*(H-PAD*2);
+  const pts=vals.map((v,i)=>`${round(X(i),1)},${round(Y(v),1)}`);
+  const line=`M${pts.join("L")}`;
+  const area=`${line}L${round(X(L-1),1)},${H-PAD}L${round(X(0),1)},${H-PAD}Z`;
+  const hover=vals.map((v,i)=>`<rect x="${round(X(i)-(W/L)/2,1)}" y="0" width="${round(W/L,1)}" height="${H}" fill="transparent"><title>Day ${i+1}: ${Math.round(v)} / 100</title></rect>`).join("");
+  return `<figure class="sparkfig">
+    <figcaption>
+      <span class="lb">${label}</span>
+      <span class="tiny muted">peak day ${peak} · low day ${trough}</span>
+    </figcaption>
+    <svg class="spark" viewBox="0 0 ${W} ${H}" role="img"
+      aria-label="${label} across cycle days 1 to ${L}. Peak day ${peak}, low day ${trough}.">
+      <line x1="${PAD}" y1="${Y(50)}" x2="${W-PAD}" y2="${Y(50)}" stroke="var(--line)" stroke-width="1"/>
+      <line x1="${round(X(ci.ov-1),1)}" y1="${PAD-3}" x2="${round(X(ci.ov-1),1)}" y2="${H-PAD}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="${area}" fill="var(--viz)" opacity=".10"/>
+      <path d="${line}" fill="none" stroke="var(--viz)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${round(X(peak-1),1)}" cy="${round(Y(vals[peak-1]),1)}" r="4" fill="var(--viz)" stroke="var(--surface)" stroke-width="2"/>
+      <circle cx="${round(X(trough-1),1)}" cy="${round(Y(vals[trough-1]),1)}" r="4" fill="var(--surface)" stroke="var(--viz)" stroke-width="2"/>
+      ${ci.day<=L?`<line x1="${round(X(ci.day-1),1)}" y1="${PAD-3}" x2="${round(X(ci.day-1),1)}" y2="${H-PAD}" stroke="var(--ink)" stroke-width="1" opacity=".38"/>`:""}
+      ${hover}
+    </svg>
+    <div class="tiny muted axis"><span>day 1</span><span>ovulation ~${ci.ov}</span><span>day ${L}</span></div>
+  </figure>`;
+}
+function contiguousRange(arr,pick){
+  // arr: values by cycle day (index 0 = day 1). pick: "max" | "min"
+  const n=arr.length;
+  const sorted=[...arr.keys()].sort((a,b)=>pick==="max"?arr[b]-arr[a]:arr[a]-arr[b]);
+  const top=sorted.slice(0,Math.max(3,Math.round(n*0.22))).sort((a,b)=>a-b);
+  let best=[top[0]],cur=[top[0]];
+  for(let i=1;i<top.length;i++){
+    if(top[i]===top[i-1]+1) cur.push(top[i]); else cur=[top[i]];
+    if(cur.length>best.length) best=[...cur];
+  }
+  return [best[0]+1, best[best.length-1]+1];
+}
+function insightStatements(){
+  const P=personal(), n=P.total;
+  const L=predictedLength(), start=cycleInfo(D.today()).start;
+  const series={};
+  for(const m of METRICS) series[m]=Array.from({length:L},(_,i)=>scores(D.add(start,i))[m]);
+  const out=[];
+  const [wa,wb]=contiguousRange(series.water,"max");
+  const [sa,sb]=contiguousRange(series.stability,"min");
+  const [ea,eb]=contiguousRange(series.energy,"max");
+  const [ca,cb]=contiguousRange(series.clarity,"max");
+  const learned = n>=8;   // below this the statements are predictions, not observations — say so
+  if(learned){
+    out.push(`You tend to experience increased water retention around cycle days <b>${wa}–${wb}</b>.`);
+    out.push(`Your emotional stability tends to decrease around days <b>${sa}–${sb}</b>.`);
+    out.push(`Your highest reported energy is usually days <b>${ea}–${eb}</b>.`);
+    out.push(`Mental clarity peaks around days <b>${ca}–${cb}</b> — the natural home for decisions and deep work.`);
+  }else{
+    out.push(`Water retention is likely to build around cycle days <b>${wa}–${wb}</b>.`);
+    out.push(`Emotional steadiness is likely to dip around days <b>${sa}–${sb}</b>.`);
+    out.push(`Energy should be at its highest around days <b>${ea}–${eb}</b>.`);
+    out.push(`Mental clarity should peak around days <b>${ca}–${cb}</b> — the natural home for decisions and deep work.`);
+  }
+  return {out,n};
+}
+function symptomStats(){
+  const map={};
+  for(const [date,c] of Object.entries(S.checkins)){
+    if(!D.valid(date)) continue;
+    const ci=cycleInfo(date);
+    for(const sym of (c.symptoms||[])){
+      (map[sym]=map[sym]||[]).push(ci.day);
+    }
+  }
+  return Object.entries(map).map(([k,days])=>({
+    sym:k,n:days.length,
+    lo:Math.min(...days),hi:Math.max(...days),
+    avg:round(days.reduce((s,v)=>s+v,0)/days.length,0)
+  })).sort((a,b)=>b.n-a.n);
+}
+function viewInsights(){
+  const L=cycleLengths(), avg=L.length?round(L.reduce((s,v)=>s+v,0)/L.length,2):null;
+  const pred=predictedLength();
+  const next=[];
+  const b=bnds(); const t=D.today();
+  for(const d of b){ if(d>t && next.length<3) next.push(d); }
+  const {out,n}=insightStatements();
+  const syms=symptomStats();
+  const enough=n>=8;
+
+  return `
+  <div class="grid" style="gap:16px">
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:12px">Your cycle</div>
+      <div class="stat">
+        <div class="s"><div class="v">${avg??"—"}</div><div class="k">average length (days)</div></div>
+        <div class="s"><div class="v">${L.length?Math.min(...L)+"–"+Math.max(...L):"—"}</div><div class="k">shortest – longest</div></div>
+        <div class="s"><div class="v">${pred}</div><div class="k">model in use now</div></div>
+        <div class="s"><div class="v">${L.length}</div><div class="k">cycles recorded</div></div>
+        <div class="s"><div class="v">${n}</div><div class="k">check-ins logged</div></div>
+      </div>
+      <hr class="sep">
+      <div class="small"><b>Next periods expected:</b> ${next.map(d=>D.fmt(d,{day:"numeric",month:"short"})).join(" · ")}</div>
+      <div class="tiny muted" style="margin-top:6px">Recent cycles are weighted more heavily than older ones, so the model follows you rather than an average woman.</div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:12px">My pattern</div>
+      ${enough?"":`<div class="note" style="margin-bottom:14px">
+        <b>Still learning.</b> ${n} check-in${n===1?"":"s"} logged. The statements below currently come from the baseline model; after roughly ${Math.max(0,8-n)} more evening check-ins they start reflecting your own reports.</div>`}
+      <div class="grid" style="gap:9px">
+        ${out.map(s=>`<div class="note flat" style="background:var(--surface-2);border-color:var(--line-soft)">${s}</div>`).join("")}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:14px">Across one cycle (${pred} days)</div>
+      ${sparkRow("energy","Energy")}
+      ${sparkRow("clarity","Mental clarity")}
+      ${sparkRow("social","Social bandwidth")}
+      ${sparkRow("stability","Emotional stability")}
+      ${sparkRow("water","Water retention")}
+      <div class="tiny muted">All rows share one 0–100 scale. Filled dot = that row's peak, hollow dot = its low, dashed line = predicted ovulation, solid line = today. Hover any point for the value.</div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:12px">Symptoms you have logged</div>
+      ${syms.length? syms.map(s=>`<div class="row">
+          <div class="grow"><div class="ttl">${esc(s.sym)}</div>
+          <div class="sub">${s.n}× · typically around cycle day ${s.avg} (range ${s.lo}–${s.hi})</div></div>
+          <div style="width:110px"><div class="barrow"><span></span><span class="track"><span class="fillb" style="width:${clamp(s.n/Math.max(1,syms[0].n)*100,6,100)}%;background:var(--viz)"></span></span></div></div>
+        </div>`).join("")
+      : `<div class="empty"><div class="big">Nothing logged yet</div>Symptoms you tick in the evening check-in get mapped onto your cycle days here.</div>`}
+    </section>
+  </div>`;
+}
+
+/* ---------------- SETTINGS ---------------- */
+function viewSettings(){
+  const p=[...S.periods].sort().reverse();
+  return `
+  <div class="grid" style="gap:16px">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div class="eyebrow">Period log</div>
+        <span class="tiny muted">First day of bleeding</span>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr auto;gap:10px;margin-bottom:6px">
+        <input type="date" id="newperiod">
+        <button class="btn primary" data-addperiod="1">Add</button>
+      </div>
+      ${p.map((d,i)=>{
+        const nxt=p[i-1];
+        return `<div class="row">
+          <div class="grow"><div class="ttl">${D.fmt(d,{weekday:"short",day:"numeric",month:"long",year:"numeric"})}</div>
+          <div class="sub">${nxt?`${D.diff(d,nxt)} day cycle`:"current cycle · day "+(D.diff(d,D.today())+1)}</div></div>
+          <button class="btn sm ghost" data-delperiod="${d}">Remove</button>
+        </div>`;
+      }).join("")}
+    </section>
+
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:12px">Model settings</div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+        <label class="fld"><span>Bleeding days</span><input type="number" min="1" max="10" id="set-bleed" value="${S.settings.bleedDays}"></label>
+        <label class="fld"><span>Luteal phase length</span><input type="number" min="9" max="18" id="set-luteal" value="${S.settings.lutealDays}"></label>
+        <label class="fld"><span>PMS window (days)</span><input type="number" min="1" max="12" id="set-pms" value="${S.settings.pmsDays}"></label>
+        <label class="fld"><span>Assumed cycle length</span><input type="number" min="19" max="45" id="set-assumed" value="${S.settings.assumedLength}"></label>
+      </div>
+      <div style="margin-top:12px"><button class="btn" data-savesettings="1">Save</button></div>
+      <div class="tiny muted" style="margin-top:10px">Ovulation is estimated as <i>next period minus luteal phase</i>, not "day 14" — that matters when your cycles run short. The assumed length is only used until two periods are recorded; after that the app measures your real cycles.</div>
+    </section>
+
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:12px">Your data</div>
+      <p class="small muted" style="margin:0 0 12px">Everything stays in this browser. Nothing is uploaded anywhere — the app makes no network requests at all.</p>
+      <div class="chips">
+        <button class="btn sm" data-export="1">Export JSON backup</button>
+        <button class="btn sm" data-import="1">Import backup</button>
+        <button class="btn sm danger" data-reset="1">Reset to seed data</button>
+        <button class="btn sm danger" data-wipe="1">Erase everything</button>
+      </div>
+      <input type="file" id="importfile" accept="application/json" class="hide">
+    </section>
+
+    <section class="card">
+      <div class="eyebrow" style="margin-bottom:10px">About</div>
+      <p class="small muted" style="margin:0">Cyclic is a planning tool, not a medical device or a contraceptive method. Predictions are statistical patterns drawn from your own history — useful for arranging a calendar, not for diagnosing anything. If something about your cycle worries you, that is a conversation for a doctor.</p>
+    </section>
+  </div>`;
+}
+
+/* ---------------- DAY DRAWER ---------------- */
+const SYMPTOMS=["bloated","constipation","diarrhea","headache","cravings","breast tenderness","cramps","acne","poor sleep","back pain"];
+const SLIDERS=[["energy","Energy"],["mood","Mood"],["anxiety","Anxiety"],["water","Water retention"],["focus","Focus"],["social","Social energy"]];
+
+function openDay(date){ drawerDate=date; renderDrawer(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false"); }
+function closeDay(){ drawerDate=null; $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); }
+
+function renderDrawer(){
+  const d=drawerDate; if(!d) return;
+  const s=scores(d), ci=s.cycle;
+  const c=S.checkins[d]||{energy:3,mood:3,anxiety:3,water:3,focus:3,social:3,symptoms:[]};
+  const evs=eventsOn(d), acts=tripActs(d);
+  const isPeriodStart=S.periods.includes(d);
+  const good=goodFor(s), care=careFor(s);
+
+  $("#drawer").innerHTML=`
+  <div class="dh">
+    <div>
+      <div class="datetxt">${D.fmt(d,{weekday:"long",day:"numeric",month:"long"})}</div>
+      <div class="small muted">Cycle day ${ci.day} of ~${ci.len} &nbsp;<span class="pill ${ci.phase}">${PHASE_LABEL[ci.phase]}</span></div>
+    </div>
+    <button class="btn sm ghost" data-close="1">Close</button>
+  </div>
+  <div class="db">
+    <div>${scoreBlock(s)}</div>
+
+    ${good.length?`<div>
+      <div class="eyebrow" style="margin-bottom:8px">Good for</div>
+      <div class="chips">${good.map(g=>`<span class="chip">${g}</span>`).join("")}</div>
+    </div>`:""}
+    ${care.length?`<div>
+      <div class="eyebrow" style="margin-bottom:8px">Go gentle on</div>
+      <div class="chips">${care.map(g=>`<span class="chip">${g}</span>`).join("")}</div>
+    </div>`:""}
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">Plans</div>
+      ${(evs.length||acts.length)?"":`<div class="small muted" style="margin-bottom:8px">Nothing planned.</div>`}
+      ${evs.map(e=>{
+        const f=fit(e.type,s), alt=f<52?betterDayFor(e.type,d,14):null;
+        return `<div class="row">
+          <div class="grow"><div class="ttl">${esc(e.title)}</div>
+            <div class="sub">${TYPES[e.type]?.label||e.type} · <span style="color:${fitColor(f)}">${fitLabel(f)} fit</span>
+            ${alt?`<br>Better: <b>${D.fmt(alt.date)}</b> <button class="btn sm ghost" data-moveevent="${e.id}" data-to="${alt.date}">move</button>`:""}</div></div>
+          <button class="btn sm ghost" data-delevent="${e.id}">×</button>
+        </div>`;
+      }).join("")}
+      ${acts.map(a=>{
+        const f=fit(a.type,s);
+        return `<div class="row"><div class="grow"><div class="ttl">${esc(a.title)} <span class="tag">${esc(a.trip.name)}</span></div>
+          <div class="sub">${TYPES[a.type]?.label||a.type} · <span style="color:${fitColor(f)}">${fitLabel(f)} fit</span></div></div></div>`;
+      }).join("")}
+      <div class="grid" style="grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px">
+        <input type="text" id="ev-title" placeholder="Add a plan…">
+        <select id="ev-type">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("")}</select>
+        <button class="btn" data-addevent="1">Add</button>
+      </div>
+    </div>
+
+    <hr class="sep" style="margin:2px 0">
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="eyebrow">How was today?</div>
+        ${S.checkins[d]?`<button class="btn sm ghost" data-delcheckin="1">Delete entry</button>`:""}
+      </div>
+      <div class="grid" style="gap:7px">
+        ${SLIDERS.map(([k,l])=>`<div class="slider">
+          <span class="lbl">${l}</span>
+          <input type="range" min="1" max="5" step="1" id="ci-${k}" value="${c[k]??3}" data-live="ci-${k}">
+          <span class="val" id="val-${k}">${c[k]??3}</span>
+        </div>`).join("")}
+      </div>
+      <div class="symp" style="margin-top:12px">
+        ${SYMPTOMS.map(s2=>`<label class="${(c.symptoms||[]).includes(s2)?"on":""}">
+          <input type="checkbox" value="${s2}" ${(c.symptoms||[]).includes(s2)?"checked":""}>${s2}</label>`).join("")}
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" data-savecheckin="1">Save check-in</button>
+        <button class="btn ${isPeriodStart?"danger":""}" data-period="${d}">${isPeriodStart?"Remove period start":"Period started today"}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- WELCOME (first run) ---------------- */
+function viewWelcome(){
+  return `
+  <section class="card" style="max-width:580px;margin:5vh auto">
+    <div class="eyebrow">Welcome</div>
+    <div class="datetxt" style="font-size:28px;margin:10px 0 10px">Let's start with one date.</div>
+    <p class="small muted" style="margin:0">Cyclic works out your phases from your own history rather than from a textbook average. To begin it needs one thing: the first day of your most recent period. Everything else it estimates, and then corrects itself as you record more.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
+      <label class="fld"><span>First day of your last period</span><input type="date" id="ob-date"></label>
+      <label class="fld"><span>Typical cycle length (days)</span><input type="number" id="ob-len" min="19" max="45" value="28"></label>
+    </div>
+    <div style="margin-top:18px"><button class="btn primary" data-onboard="1">Start</button></div>
+    <hr class="sep">
+    <p class="tiny muted" style="margin:0">If you know earlier period dates, add them afterwards under Settings — the more cycles it has, the sharper the prediction. Everything stays in this browser; the app makes no network requests at all. It is a planning tool, not a medical device and not a contraceptive method.</p>
+  </section>`;
+}
+
+/* ---------------- render + events ---------------- */
+function render(){
+  renderNav(); renderBanner();
+  const v=$("#view");
+  if(!S.periods.length){ $("#nav").classList.add("hide"); v.innerHTML=viewWelcome(); return; }
+  $("#nav").classList.remove("hide");
+  v.innerHTML = route==="today"?viewToday()
+    : route==="calendar"?viewCalendar()
+    : route==="trips"?viewTrips()
+    : route==="insights"?viewInsights()
+    : viewSettings();
+  if(drawerDate) renderDrawer();
+}
+function commit(){ invalidate(); resetPersonal(); save(); render(); }
+
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-route],[data-day],[data-mon],[data-layer],[data-newevent],[data-close],"+
+    "[data-addevent],[data-delevent],[data-moveevent],[data-savecheckin],[data-delcheckin],[data-period],"+
+    "[data-newtrip],[data-savetrip],[data-opentrip],[data-deltrip],[data-addact],[data-delact],[data-move],[data-shifttrip],"+
+    "[data-onboard],[data-addperiod],[data-delperiod],[data-savesettings],[data-export],[data-import],[data-reset],[data-wipe]");
+  if(!t) return;
+  const g=k=>t.getAttribute("data-"+k);
+
+  if(g("route")!==null){ go(g("route")); return; }
+  if(g("close")!==null){ closeDay(); return; }
+
+  if(g("delact")!==null){
+    ev.stopPropagation();
+    const tr=S.trips.find(x=>x.id===g("tripid"));
+    if(tr){ tr.activities=tr.activities.filter(a=>a.id!==g("delact")); commit(); }
+    return;
+  }
+  if(g("day")!==null){ openDay(g("day")); return; }
+
+  if(g("mon")!==null){
+    const n=Number(g("mon"));
+    if(n===0){ calMonth=D.today().slice(0,7); }
+    else{
+      const dt=D.parse(calMonth+"-01"); dt.setMonth(dt.getMonth()+n);
+      calMonth=D.key(dt).slice(0,7);
+    }
+    render(); return;
+  }
+  if(g("layer")!==null){ S.layers[g("layer")]=!S.layers[g("layer")]; save(); render(); return; }
+  if(g("newevent")!==null){ openDay(D.today()); return; }
+
+  if(g("addevent")!==null){
+    const title=$("#ev-title").value.trim(); if(!title) return toast("Give the plan a name");
+    S.events.push({id:uid(),date:drawerDate,title,type:$("#ev-type").value});
+    commit(); toast("Plan added"); return;
+  }
+  if(g("delevent")!==null){ S.events=S.events.filter(e=>e.id!==g("delevent")); commit(); return; }
+  if(g("moveevent")!==null){
+    const e=S.events.find(x=>x.id===g("moveevent")); if(e){ e.date=g("to"); commit(); toast("Moved to "+D.fmt(g("to"))); }
+    return;
+  }
+  if(g("savecheckin")!==null){
+    const obj={symptoms:[...document.querySelectorAll(".symp input:checked")].map(i=>i.value)};
+    for(const [k] of SLIDERS) obj[k]=Number($("#ci-"+k).value);
+    S.checkins[drawerDate]=obj; commit(); toast("Check-in saved"); return;
+  }
+  if(g("delcheckin")!==null){ delete S.checkins[drawerDate]; commit(); toast("Entry deleted"); return; }
+  if(g("period")!==null){
+    const d=g("period");
+    if(S.periods.includes(d)) S.periods=S.periods.filter(x=>x!==d);
+    else S.periods.push(d);
+    S.periods.sort(); commit(); toast("Period log updated"); return;
+  }
+
+  if(g("newtrip")!==null){ $("#newtrip").classList.toggle("hide"); return; }
+  if(g("savetrip")!==null){
+    const name=$("#nt-name").value.trim(), start=$("#nt-start").value, end=$("#nt-end").value;
+    if(!name||!D.valid(start)||!D.valid(end)) return toast("Name and both dates, please");
+    if(end<start) return toast("End date is before the start date");
+    const id=uid();
+    S.trips.push({id,name,emoji:$("#nt-emoji").value.trim()||"✈",start,end,activities:[]});
+    openTrip=id; commit(); toast("Trip added"); return;
+  }
+  if(g("opentrip")!==null){ openTrip=g("opentrip"); render(); return; }
+  if(g("deltrip")!==null){
+    if(!confirm("Delete this trip and its itinerary?")) return;
+    S.trips=S.trips.filter(x=>x.id!==g("deltrip")); openTrip=(S.trips[0]||{}).id||null; commit(); return;
+  }
+  if(g("addact")!==null){
+    const tr=S.trips.find(x=>x.id===g("tripid")); if(!tr) return;
+    const title=prompt("Activity for "+D.fmt(g("addact"))+":"); if(!title) return;
+    const keys=Object.keys(TYPES);
+    const typeIdx=prompt("Type?\n"+keys.map((k,i)=>`${i+1} ${TYPES[k].label}`).join("\n"),"8");
+    const type=keys[(Number(typeIdx)||8)-1]||"intense";
+    tr.activities.push({id:uid(),date:g("addact"),title:title.trim(),type});
+    commit(); return;
+  }
+  if(g("shifttrip")!==null){
+    const tr=S.trips.find(x=>x.id===g("shifttrip")); if(!tr) return;
+    const off=Number(g("off"))||0;
+    tr.start=D.add(tr.start,off); tr.end=D.add(tr.end,off);
+    tr.activities=(tr.activities||[]).map(a=>({...a,date:D.add(a.date,off)}));
+    commit(); toast(`Trip shifted by ${off>0?"+":""}${off} days`); return;
+  }
+  if(g("move")!==null){
+    const tr=S.trips.find(x=>x.id===g("tripid")); if(!tr) return;
+    const a=tr.activities.find(x=>x.id===g("move")); if(!a) return;
+    a.date=g("to"); commit(); toast("Moved to "+D.fmt(g("to"))); return;
+  }
+
+  if(g("onboard")!==null){
+    const d=$("#ob-date").value;
+    if(!D.valid(d)) return toast("Pick the day your last period started");
+    if(d>D.today()) return toast("That date is in the future");
+    S.settings.assumedLength=clamp(Number($("#ob-len").value)||28,19,45);
+    S.periods=[d]; route="today"; commit(); return;
+  }
+  if(g("addperiod")!==null){
+    const d=$("#newperiod").value;
+    if(!D.valid(d)) return toast("Pick a date");
+    if(!S.periods.includes(d)) S.periods.push(d);
+    S.periods.sort(); commit(); toast("Added"); return;
+  }
+  if(g("delperiod")!==null){ S.periods=S.periods.filter(x=>x!==g("delperiod")); commit(); return; }
+  if(g("savesettings")!==null){
+    S.settings.bleedDays=clamp(Number($("#set-bleed").value)||5,1,10);
+    S.settings.lutealDays=clamp(Number($("#set-luteal").value)||14,9,18);
+    S.settings.pmsDays=clamp(Number($("#set-pms").value)||5,1,12);
+    S.settings.assumedLength=clamp(Number($("#set-assumed").value)||28,19,45);
+    commit(); toast("Settings saved"); return;
+  }
+  if(g("export")!==null){
+    const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="cyclic-backup-"+D.today()+".json";
+    a.click(); URL.revokeObjectURL(a.href); return;
+  }
+  if(g("import")!==null){ $("#importfile").click(); return; }
+  if(g("reset")!==null){
+    if(!confirm("Replace everything with the original seed data?")) return;
+    S=structuredClone(SEED); openTrip=(S.trips[0]||{}).id; commit(); toast("Reset"); return;
+  }
+  if(g("wipe")!==null){
+    if(!confirm("Erase all cycle data, check-ins and trips? This cannot be undone.")) return;
+    S={...structuredClone(SEED),periods:[],checkins:{},events:[],trips:[]};
+    openTrip=null; commit(); toast("Erased"); return;
+  }
+});
+
+document.addEventListener("input",ev=>{
+  const id=ev.target.getAttribute?.("data-live");
+  if(id){ const k=id.slice(3); const el=$("#val-"+k); if(el) el.textContent=ev.target.value; }
+});
+document.addEventListener("change",ev=>{
+  if(ev.target.closest(".symp")){ ev.target.closest("label").classList.toggle("on",ev.target.checked); }
+  if(ev.target.id==="importfile"&&ev.target.files[0]){
+    const fr=new FileReader();
+    fr.onload=()=>{ try{
+      const d=JSON.parse(fr.result);
+      S=Object.assign(structuredClone(SEED),d,{settings:Object.assign({},SEED.settings,d.settings||{}),layers:Object.assign({},SEED.layers,d.layers||{})});
+      openTrip=(S.trips[0]||{}).id||null; commit(); toast("Backup imported");
+    }catch(e){ toast("That file could not be read"); } };
+    fr.readAsText(ev.target.files[0]);
+  }
+});
+$("#scrim").addEventListener("click",closeDay);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDay(); });
+
+/* drag & drop activities between trip days */
+let dragId=null,dragTrip=null;
+document.addEventListener("dragstart",e=>{
+  const a=e.target.closest?.(".act"); if(!a) return;
+  dragId=a.getAttribute("data-actid"); dragTrip=a.getAttribute("data-tripid");
+  a.classList.add("dragging");
+  try{ e.dataTransfer.setData("text/plain",dragId); e.dataTransfer.effectAllowed="move"; }catch(_){}
+});
+document.addEventListener("dragend",e=>{ e.target.closest?.(".act")?.classList.remove("dragging");
+  document.querySelectorAll(".tday.drop").forEach(x=>x.classList.remove("drop")); });
+document.addEventListener("dragover",e=>{
+  const d=e.target.closest?.(".tday"); if(!d||!dragId) return;
+  e.preventDefault(); e.dataTransfer.dropEffect="move"; d.classList.add("drop");
+});
+document.addEventListener("dragleave",e=>{ e.target.closest?.(".tday")?.classList.remove("drop"); });
+document.addEventListener("drop",e=>{
+  const d=e.target.closest?.(".tday"); if(!d||!dragId) return;
+  e.preventDefault();
+  const tr=S.trips.find(x=>x.id===dragTrip);
+  const a=tr?.activities.find(x=>x.id===dragId);
+  if(a){ a.date=d.getAttribute("data-dropday"); commit(); toast("Moved to "+D.fmt(a.date)); }
+  dragId=null;dragTrip=null;
+});
+
+render();
+
+/* Offline: register the service worker when served over http(s).
+   Silently skipped when the file is opened straight from disk. */
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
