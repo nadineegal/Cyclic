@@ -1,6 +1,6 @@
 /* Cyclic service worker — makes the app work with no connection at all.
    Cache-first: once the page has loaded once, it never needs the network again. */
-const CACHE = "cyclic-v1";
+const CACHE = "cyclic-v3";
 const ASSETS = ["./", "./index.html"];
 
 self.addEventListener("install", e => {

@@ -146,6 +146,9 @@ label.fld > span{display:block;font-size:12px;color:var(--muted);margin-bottom:5
 .pill.ovulation{background:#F1E8EE;color:#71455C}
 .pill.luteal{background:#EDEBE6;color:#5A554C}
 .pill.pms{background:#F6EDDD;color:#8A6220}
+.pill.midcycle{background:#E9EFE6;color:#41603A}
+.pill.window{background:#F6EDDD;color:#8A6220}
+.pill.overdue{background:#F4E7E3;color:#8E4335}
 
 .note{
   border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;line-height:1.5;
@@ -352,6 +355,54 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   padding:10px 13px;font-size:12.5px;margin-bottom:14px;
 }
 .hide{display:none !important}
+
+/* ---------- doctor report ---------- */
+.report{max-width:820px;margin:0 auto}
+.rsec{margin-bottom:16px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.rtitle{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin-bottom:12px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 18px}
+.rgrid > div{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--line);padding-left:10px}
+.rgrid .k{font-size:11.5px;color:var(--muted)}
+.rgrid .v{font-family:var(--serif);font-size:19px;line-height:1.15}
+.rchart{display:block;width:100%;height:auto}
+.rscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:0 2px}
+.rtable{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+.rtable th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);padding:0 8px 6px 0;border-bottom:1px solid var(--line)}
+.rtable td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.rtable tr:last-child td{border-bottom:none}
+.rnote{min-height:96px;border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:11px 13px;font-size:13.5px;line-height:1.7;outline:none;
+  background:repeating-linear-gradient(180deg,transparent 0 22px,var(--line-soft) 22px 23px)}
+.rnote:empty::before{content:attr(data-ph);color:var(--muted)}
+.rnote:focus{border-color:var(--ink-2)}
+.rfoot{margin:6px 2px 0;line-height:1.6}
+
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:10.5pt;padding:0}
+  .app{max-width:none;padding:0}
+  .topbar,.nav,#banner,.no-print,.scrim,.drawer,.toast{display:none !important}
+  .report{max-width:none}
+  .card,.rsec{box-shadow:none;border:none;padding:0;background:none;margin-bottom:14pt}
+  /* long tables may flow onto the next page; the chart and the summary may not be split */
+  .rsec:has(.rchart),.rsec:has(.rgrid){break-inside:avoid;page-break-inside:avoid}
+  .rtable tr,.rnote{break-inside:avoid;page-break-inside:avoid}
+  .rtable thead{display:table-header-group}
+  .rsec + .rsec{border-top:1px solid #ddd;padding-top:12pt}
+  .rtitle{color:#555}
+  .rgrid > div{border-left:1px solid #bbb}
+  .rgrid .v{font-size:14pt}
+  .rscroll{overflow:visible}
+  .rtable{font-size:9.5pt;min-width:0}
+  .rtable th,.rtable td{border-color:#ddd}
+  .rnote{background:none;border:1px solid #ccc;min-height:70pt}
+  .rnote:empty::before{content:""}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -409,7 +460,7 @@ let storageOK=true;
 
 const SEED = {
   version:1,
-  settings:{ bleedDays:5, lutealDays:14, pmsDays:5, assumedLength:28, firstWeekday:1 },
+  settings:{ bleedDays:5, lutealDays:14, pmsDays:5, assumedLength:28, mode:"auto", firstWeekday:1 },
   periods:[],
   checkins:{},
   events:[],
@@ -440,23 +491,73 @@ function save(){
 
 /* ---------------- cycle engine ---------------- */
 
-// Weighted mean of past cycle lengths — recent cycles count more.
+// Long cycles are data, not noise. Anything from 15 to 120 days counts —
+// discarding the long ones is exactly how a tracker lies to someone with PCOS.
 function cycleLengths(){
   const p=[...S.periods].filter(D.valid).sort();
   const out=[];
   for(let i=1;i<p.length;i++){
     const n=D.diff(p[i-1],p[i]);
-    if(n>=15 && n<=60) out.push(n);
+    if(n>=15 && n<=120) out.push(n);
   }
   return out;
 }
+
+// How settled is this body? Everything downstream keys off these numbers.
+function cycleStats(){
+  const all=cycleLengths();
+  if(!all.length) return {n:0,med:null,min:null,max:null,spread:0,mad:0,lengths:[]};
+  const rec=all.slice(-8);
+  const sorted=[...rec].sort((a,b)=>a-b);
+  const med=sorted.length%2 ? sorted[(sorted.length-1)/2]
+                            : Math.round((sorted[sorted.length/2-1]+sorted[sorted.length/2])/2);
+  const min=sorted[0], max=sorted[sorted.length-1];
+  const mad=rec.reduce((s,v)=>s+Math.abs(v-med),0)/rec.length;
+  return {n:rec.length,med,min,max,spread:max-min,mad:round(mad,1),lengths:rec};
+}
+
+// "irregular" is a statement about variability, never about a diagnosis.
+// A person with PCOS on treatment may cycle like clockwork; someone without it
+// may not. So the app measures spread and lets the user overrule it.
+function irregular(){
+  const m=S.settings.mode||"auto";
+  if(m==="regular") return false;
+  if(m==="irregular") return true;
+  const st=cycleStats();
+  if(st.n<2) return false;
+  return st.spread>=14 || st.max>=40 || st.mad>=6;
+}
+function irregularReason(){
+  const st=cycleStats();
+  if(st.n<2) return "";
+  if(st.max>=40) return `your longest recent cycle was ${st.max} days`;
+  if(st.spread>=14) return `your cycles range from ${st.min} to ${st.max} days`;
+  if(st.mad>=6) return `your cycle length moves by about ${st.mad} days either way`;
+  return "";
+}
+
 function predictedLength(){
-  const L=cycleLengths();
-  if(!L.length) return clamp(Number(S.settings.assumedLength)||28,19,45);
-  const use=L.slice(-6);
+  const st=cycleStats();
+  if(!st.n) return clamp(Number(S.settings.assumedLength)||28,19,120);
+  // irregular: the median resists being dragged around by one extreme cycle.
+  // regular: recency-weighted mean, which follows a genuine trend faster.
+  if(irregular()) return clamp(st.med,15,120);
+  const use=st.lengths.slice(-6);
   let num=0,den=0;
   use.forEach((v,i)=>{ const w=i+1; num+=v*w; den+=w; });
-  return clamp(Math.round(num/den), 19, 45);
+  return clamp(Math.round(num/den), 19, 120);
+}
+
+// A single predicted date is a promise no cycle can keep. This is the honest form.
+function predictionWindow(start){
+  const st=cycleStats(), L=predictedLength();
+  if(st.n<2){
+    const pad=irregular()?7:2;
+    return {earliest:D.add(start,L-pad), likely:D.add(start,L), latest:D.add(start,L+pad), pad, weak:true};
+  }
+  const lo=Math.min(st.min,L), hi=Math.max(st.max,L);
+  return {earliest:D.add(start,lo), likely:D.add(start,L), latest:D.add(start,hi),
+          span:hi-lo, weak:false};
 }
 
 // Every cycle start we know about, plus projections forward and backward.
@@ -483,24 +584,54 @@ function cycleInfo(date){
   const b=bnds();
   let i=0;
   for(let k=0;k<b.length;k++){ if(b[k]<=date) i=k; else break; }
-  const start=b[i], next=b[i+1] || D.add(start, predictedLength());
+  let start=b[i], next=b[i+1] || D.add(start, predictedLength());
+  const irr=irregular();
+
+  // With irregular cycles, projecting one period start after another invents
+  // periods that never happened. Past the last recorded one, keep counting from
+  // it and let the day number get large — that is the truth, and it is useful.
+  if(irr){
+    const rec=[...S.periods].filter(D.valid).sort();
+    const last=rec.length?rec[rec.length-1]:null;
+    if(last && date>=last){ start=last; next=D.add(start,predictedLength()); }
+  }
+
   const len=D.diff(start,next);
   const day=D.diff(start,date)+1;
-  const dtp=D.diff(date,next);                                  // days until next period
-  const ov=clamp(len-S.settings.lutealDays, 7, len-6);           // ovulation day of cycle
+  const dtp=D.diff(date,next);
   const known=S.periods.includes(start);
+  const win=predictionWindow(start);
+  const bleed=S.settings.bleedDays;
+
+  if(irr){
+    // No ovulation is asserted. In PCOS most cycles are anovulatory, so a
+    // predicted ovulation day would be invention, not information.
+    let phase;
+    if(day<=bleed) phase="menstrual";
+    else if(date < win.earliest) phase="midcycle";
+    else if(date <= win.latest) phase="window";
+    else phase="overdue";
+    return {date,start,next,len,day,dtp,ov:null,phase,known,irr:true,win,
+            p1:0,p2:0};
+  }
+
+  const ov=clamp(len-S.settings.lutealDays, 7, len-6);
   let phase;
-  if(day<=S.settings.bleedDays) phase="menstrual";
+  if(day<=bleed) phase="menstrual";
   else if(day>=ov-2 && day<=ov+1) phase="ovulation";
   else if(dtp>=1 && dtp<=S.settings.pmsDays) phase="pms";
   else if(day<ov) phase="follicular";
   else phase="luteal";
-  return {date,start,next,len,day,dtp,ov,phase,known,
+  return {date,start,next,len,day,dtp,ov,phase,known,irr:false,win,
           p1:clamp((day-1)/Math.max(1,ov-1),0,1),
           p2:clamp((day-ov)/Math.max(1,len-ov),0,1)};
 }
 
-const PHASE_LABEL={menstrual:"Menstruation",follicular:"Follicular",ovulation:"Ovulation",luteal:"Luteal",pms:"PMS window"};
+const PHASE_LABEL={
+  menstrual:"Menstruation", follicular:"Follicular", ovulation:"Ovulation",
+  luteal:"Luteal", pms:"PMS window",
+  midcycle:"Mid-cycle", window:"Period window", overdue:"Beyond your usual range"
+};
 
 // piecewise-linear curve over control points [[x,y],...]
 function curve(pts,x){
@@ -540,7 +671,34 @@ const CURVES={
 };
 const METRICS=["energy","clarity","social","water","stability"];
 
+// Irregular baseline: anchored on days since bleeding started, which is a fact,
+// instead of a position within a cycle length nobody can predict.
+function baselineIrregular(ci){
+  const b=S.settings.bleedDays;
+  const o={};
+  if(ci.day<=b){
+    const k=clamp((ci.day-1)/Math.max(1,b-1),0,1);
+    o.energy=26+30*k; o.clarity=34+26*k; o.social=28+28*k;
+    o.water=62-34*k;  o.stability=42+22*k;
+  }else{
+    // recovery after bleeding is real regardless of whether ovulation follows
+    const r=clamp((ci.day-b)/10,0,1);
+    o.energy=56+26*r; o.clarity=58+27*r; o.social=54+28*r;
+    o.water=32-8*r;   o.stability=60+24*r;
+  }
+  // inside (and past) the window where a period could start, drift downward —
+  // but gently, because without ovulation there is no reliable luteal signal
+  if(ci.phase==="window"||ci.phase==="overdue"){
+    const span=Math.max(1,D.diff(ci.win.earliest,ci.win.latest));
+    const t=ci.phase==="overdue"?1:clamp(D.diff(ci.win.earliest,ci.date)/span,0,1);
+    o.energy-=16*t; o.clarity-=14*t; o.social-=18*t; o.stability-=18*t; o.water+=24*t;
+  }
+  for(const m of METRICS) o[m]=clamp(o[m],2,99);
+  return o;
+}
+
 function baseline(ci){
+  if(ci.irr) return baselineIrregular(ci);
   const o={};
   for(const m of METRICS){
     o[m]= ci.day<=ci.ov ? curve(CURVES[m].pre, ci.p1) : curve(CURVES[m].post, ci.p2);
@@ -559,7 +717,13 @@ function baseline(ci){
 
 /* ---- personal layer: learn deviations from baseline, bucketed by cycle position ---- */
 const BINS=12;
-function binOf(ci){ return clamp(Math.floor(((ci.day-1)/Math.max(1,ci.len))*BINS),0,BINS-1); }
+// Regular: bucket by position within the cycle. Irregular: bucket by days since
+// the period began — normalising a 38-day and a 70-day cycle onto one scale
+// would smear two completely different weeks into the same bucket.
+function binOf(ci){
+  if(ci.irr) return clamp(Math.floor((ci.day-1)/5),0,BINS-1);   // 5-day buckets, 56+ lumped
+  return clamp(Math.floor(((ci.day-1)/Math.max(1,ci.len))*BINS),0,BINS-1);
+}
 function to100(v){ return (clamp(v,1,5)-1)/4*100; }
 
 function checkinMetrics(c){
@@ -574,7 +738,7 @@ function checkinMetrics(c){
 
 let _pcache=null,_pkey="";
 function personal(){
-  const k=JSON.stringify(Object.keys(S.checkins).sort())+"|"+S.periods.join(",");
+  const k=JSON.stringify(Object.keys(S.checkins).sort())+"|"+S.periods.join(",")+"|"+(irregular()?"i":"r");
   if(_pkey===k && _pcache) return _pcache;
   const acc={};
   for(const m of METRICS) acc[m]=Array.from({length:BINS},()=>[]);
@@ -613,6 +777,8 @@ function scores(date){
   o.personalised=METRICS.some(m=>(P.count[m][b]||0)>0);
   return o;
 }
+// True where the forecast genuinely has no footing — don't dress it up as a rating.
+const uncertain=ci=>!!ci.irr && (ci.phase==="window"||ci.phase==="overdue");
 const toDots=v=>clamp(Math.round(v/20),0,5);
 const stars=v=> v>=74?3 : v>=60?2 : v>=47?1 : 0;
 const starStr=v=>{const n=stars(v);return n===0?"⚠":"★".repeat(n)+"☆".repeat(3-n);};
@@ -711,19 +877,46 @@ function scoreBlock(s){
 }
 
 /* ---------------- TODAY ---------------- */
+function windowText(win){
+  if(D.fmt(win.earliest)===D.fmt(win.latest)) return `<b>${D.fmt(win.likely)}</b>`;
+  return `between <b>${D.fmt(win.earliest)}</b> and <b>${D.fmt(win.latest)}</b>`;
+}
 function whatToWatch(t){
   const s=scores(t), ci=s.cycle, out=[];
+
+  if(ci.irr){
+    const st=cycleStats();
+    if(ci.phase==="menstrual"){
+      out.push({k:"alert",h:`Day ${ci.day} of your period.`,
+        b:`Your next one is expected ${windowText(ci.win)} — a range, because your cycles have run ${st.min}–${st.max} days.`});
+    }else if(ci.phase==="midcycle"){
+      const d=D.diff(t,ci.win.earliest);
+      out.push({k:"",h:`Day ${ci.day}. Your period could start from ${D.fmt(ci.win.earliest)} onwards`,
+        b:`— that is ${d} day${d===1?"":"s"} away at the earliest, and it could be as late as ${D.fmt(ci.win.latest)}.`});
+    }else if(ci.phase==="window"){
+      out.push({k:"warn",h:"You are inside the window where your period could start.",
+        b:`Anywhere ${windowText(ci.win)} based on your own history. I am not going to pretend to know the day.`});
+    }else{
+      const over=D.diff(ci.win.latest,t);
+      out.push({k:"warn",h:`Day ${ci.day} — longer than any cycle you have recorded.`,
+        b:`Your longest so far was ${st.max} days, and you are ${over} day${over===1?"":"s"} past that. Long gaps are common with irregular cycles, but if this is new for you it is worth a word with a doctor.`});
+    }
+    out.push({k:"",h:"No ovulation date is shown for you.",
+      b:"With cycles this variable, an ovulation prediction would be a guess dressed up as information. Your evening check-ins are what this app learns from instead."});
+    return out;
+  }
+
   if(ci.phase==="menstrual"){
-    out.push({k:"alert",h:`Day ${ci.day} of your period.`,b:`Your next period is expected around <b>${D.fmt(ci.next)}</b>.`});
+    out.push({k:"alert",h:`Day ${ci.day} of your period.`,b:`Your next period is expected ${windowText(ci.win)}.`});
   }else if(ci.phase==="pms"){
-    out.push({k:"warn",h:"You are in your predicted PMS window.",b:`Period expected in <b>${ci.dtp} day${ci.dtp===1?"":"s"}</b>, around ${D.fmt(ci.next)}. This is where your energy and patience are usually thinnest — worth protecting the calendar.`});
+    out.push({k:"warn",h:"You are in your predicted PMS window.",b:`Period expected in <b>${ci.dtp} day${ci.dtp===1?"":"s"}</b>, ${windowText(ci.win)}. This is where your energy and patience are usually thinnest — worth protecting the calendar.`});
   }else{
     const pmsStart=D.add(ci.next,-S.settings.pmsDays);
     const inDays=D.diff(t,pmsStart);
-    if(inDays>0) out.push({k:"",h:`Your PMS window is likely to begin in ~${inDays} day${inDays===1?"":"s"}.`,b:`Around ${D.fmt(pmsStart)}. Period expected ${D.fmt(ci.next)}.`});
+    if(inDays>0) out.push({k:"",h:`Your PMS window is likely to begin in ~${inDays} day${inDays===1?"":"s"}.`,b:`Around ${D.fmt(pmsStart)}. Period expected ${windowText(ci.win)}.`});
   }
   if(ci.phase==="ovulation") out.push({k:"good",h:"Ovulation window.",b:"Typically your peak for energy, clarity and social bandwidth."});
-  else if(ci.day<ci.ov-2 && ci.day>S.settings.bleedDays){
+  else if(ci.ov && ci.day<ci.ov-2 && ci.day>S.settings.bleedDays){
     const d=ci.ov-ci.day;
     out.push({k:"",h:`Ovulation predicted in ~${d} day${d===1?"":"s"}`,b:`around cycle day ${ci.ov} (${D.fmt(D.add(ci.start,ci.ov-1))}).`});
   }
@@ -735,7 +928,9 @@ function forecastStrip(from){
     const s=scores(d), ci=s.cycle;
     const prev=scores(D.add(d,-1)).overall;
     const tr=s.overall-prev>3?"↑":s.overall-prev<-3?"↓":"→";
-    const col=ci.phase==="menstrual"?"var(--clay)":ci.phase==="pms"?"var(--amber)":s.overall>=72?"var(--sage)":"var(--line)";
+    const col=ci.phase==="menstrual"?"var(--clay)"
+      :(ci.phase==="pms"||ci.phase==="window"||ci.phase==="overdue")?"var(--amber)"
+      :s.overall>=72?"var(--sage)":"var(--line)";
     return `<button class="d ${d===D.today()?"now":""}" data-day="${d}">
       <div class="dow">${D.parse(d).toLocaleDateString("en-GB",{weekday:"short"})}</div>
       <div class="dd">${D.parse(d).getDate()}</div>
@@ -842,6 +1037,15 @@ function viewToday(){
   </div>`;
 }
 function phaseNarrative(ci){
+  if(ci.irr){
+    switch(ci.phase){
+      case "menstrual": return `Day ${ci.day} · next period ${D.fmtShort(ci.win.earliest)} – ${D.fmtShort(ci.win.latest)}`;
+      case "midcycle":  return `Mid-cycle · period possible from ${D.fmt(ci.win.earliest)}`;
+      case "window":    return `Period possible any day now, up to ${D.fmt(ci.win.latest)}`;
+      case "overdue":   return `Day ${ci.day} · longer than any cycle you have recorded`;
+    }
+    return "";
+  }
   switch(ci.phase){
     case "menstrual": return `Cycle day ${ci.day} · next period expected ${D.fmt(ci.next)}`;
     case "follicular": return `Follicular → ovulation approaching (~day ${ci.ov})`;
@@ -853,14 +1057,6 @@ function phaseNarrative(ci){
 }
 
 /* ---------------- CALENDAR ---------------- */
-const LAYERS=[
-  ["menstruation","Menstruation","var(--clay)"],
-  ["pms","PMS / low window","var(--amber)"],
-  ["glow","Glow / high window","var(--sage)"],
-  ["travel","Travel","var(--blue)"],
-  ["business","Business","var(--ink-2)"],
-  ["decisions","Important decisions","var(--ink-2)"]
-];
 function tripOn(date){ return S.trips.find(t=>date>=t.start&&date<=t.end); }
 function eventsOn(date){ return S.events.filter(e=>e.date===date); }
 function tripActs(date){
@@ -871,9 +1067,20 @@ function tripActs(date){
 function cellLayer(date,s){
   const ci=s.cycle, L=S.layers;
   if(L.menstruation && ci.phase==="menstrual") return "l-menstruation";
-  if(L.pms && ci.phase==="pms") return "l-pms";
-  if(L.glow && s.overall>=72) return "l-glow";
+  if(L.pms && (ci.phase==="pms"||ci.phase==="window"||ci.phase==="overdue")) return "l-pms";
+  if(L.glow && !ci.irr && s.overall>=72) return "l-glow";
   return "";
+}
+function layerList(){
+  const irr=irregular();
+  return [
+    ["menstruation","Menstruation","var(--clay)"],
+    ["pms", irr?"Period could start":"PMS / low window","var(--amber)"],
+    ...(irr?[]:[["glow","Glow / high window","var(--sage)"]]),
+    ["travel","Travel","var(--blue)"],
+    ["business","Business","var(--ink-2)"],
+    ["decisions","Important decisions","var(--ink-2)"]
+  ];
 }
 function viewCalendar(){
   const [Y,M]=calMonth.split("-").map(Number);
@@ -895,7 +1102,7 @@ function viewCalendar(){
           <button class="btn sm ghost" data-mon="0">Today</button>
         </div>
         <div class="layers">
-          ${LAYERS.map(([k,l,c])=>`<button class="layer ${S.layers[k]?"on":""}" data-layer="${k}">
+          ${layerList().map(([k,l,c])=>`<button class="layer ${S.layers[k]?"on":""}" data-layer="${k}">
             <span class="sw s-${k}" style="background:${S.layers[k]?c:"var(--line)"}"></span>${l}</button>`).join("")}
         </div>
       </div>
@@ -918,10 +1125,13 @@ function viewCalendar(){
             <span class="cd">d${ci.day}${ci.phase==="ovulation"?" · ov":""}</span>
             ${tr?`<span class="trip">${tr.emoji||"✈"} ${esc(tr.name)}</span>`:""}
             ${dots.length?`<span class="evs">${dots.map(()=>`<i style="background:var(--ink-2)"></i>`).join("")}</span>`:""}
-            <span class="stars" style="color:${stars(s.overall)===0?"var(--clay)":"var(--ink-2)"}">${starStr(s.overall)}</span>
+            <span class="stars" style="color:${uncertain(ci)?"var(--muted)":stars(s.overall)===0?"var(--clay)":"var(--ink-2)"}">${uncertain(ci)?"· · ·":starStr(s.overall)}</span>
           </button>`;
         }).join("")}
       </div>
+      ${irregular()?`<div class="tiny muted" style="margin-top:12px">
+        Days marked <b>· · ·</b> fall inside — or past — the stretch where your period could start. Your history does not pin those down to a rating, so none is shown. No ovulation is predicted for you either.
+      </div>`:""}
     </section>
 
     <section class="card">
@@ -995,17 +1205,23 @@ function betterDayInTrip(t,type,date){
 }
 function tripSummary(t){
   const days=tripDays(t);
-  let intense=days.filter(d=>fit("intense",scores(d))>=68), relative=false;
+  // days the forecast cannot speak to are never sold as "best days"
+  const solid=days.filter(d=>!uncertain(cycleInfo(d)));
+  let intense=solid.filter(d=>fit("intense",scores(d))>=68), relative=false;
   if(!intense.length){
     // nothing clears the bar — fall back to the best days available, labelled honestly
     relative=true;
-    intense=[...days].sort((a,b)=>fit("intense",scores(b))-fit("intense",scores(a)))
-      .slice(0,Math.max(1,Math.round(days.length*0.3))).sort();
+    const pool=solid.length?solid:days;
+    intense=[...pool].sort((a,b)=>fit("intense",scores(b))-fit("intense",scores(a)))
+      .slice(0,Math.max(1,Math.round(pool.length*0.3))).sort();
   }
-  const low=days.filter(d=>{const s=scores(d);return s.cycle.phase==="pms"||s.cycle.phase==="menstrual"||fit("intense",s)<50;});
+  const low=days.filter(d=>{const s=scores(d);const p=s.cycle.phase;
+    return p==="pms"||p==="menstrual"||p==="window"||p==="overdue"||fit("intense",s)<50;});
   const slow=[...days].sort((a,b)=>scores(a).overall-scores(b).overall).slice(0,2).sort();
   const startCi=cycleInfo(t.start), endCi=cycleInfo(t.end);
-  return {intense,low,slow,startCi,endCi,relative,lowShare:low.length/days.length};
+  const unsure=days.filter(d=>uncertain(cycleInfo(d)));
+  return {intense,low,slow,startCi,endCi,relative,unsure,
+          unsureShare:unsure.length/days.length,lowShare:low.length/days.length};
 }
 // If most of the trip sits in a low window, moving single activities is the wrong fix.
 function tripShiftAdvice(t){
@@ -1074,6 +1290,12 @@ function tripDetail(t){
       <button class="btn sm danger" data-deltrip="${t.id}">Delete trip</button>
     </div>
     <hr class="sep">
+    ${sum.unsure.length?`<div class="note warn" style="margin-bottom:12px">
+      <b>${sum.unsureShare>=0.999?"This trip falls entirely inside the stretch where your period could start."
+        :`${sum.unsure.length} of these ${days.length} days fall inside the stretch where your period could start.`}</b><br>
+      Your cycles have run ${cycleStats().min}–${cycleStats().max} days, so I cannot tell you which of them it will be — and I would rather say that than invent a date.
+      ${rangesText(sum.unsure)} are the days in question. Worth packing for a period you cannot schedule, and keeping one of them free if the itinerary allows.
+    </div>`:""}
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
       <div class="note ${sum.relative?"":"good"}"><b>${sum.relative?"Best days available":"Best days for intensive activities"}</b><br>${rangesText(sum.intense)}
         ${sum.relative?`<span class="tiny">— none of them are strong days; these are simply the least demanding to push through.</span>`:""}</div>
@@ -1124,8 +1346,8 @@ function tripDetail(t){
             <button class="btn sm ghost" data-addact="${d}" data-tripid="${t.id}">+ activity</button>
           </div>
           <div class="rcol">
-            <span class="st" style="color:${stars(s.overall)===0?"var(--clay)":"var(--ink-2)"}">${starStr(s.overall)}</span>
-            <span class="tiny">${fitLabel(s.overall)} day</span>
+            <span class="st" style="color:${uncertain(ci)?"var(--muted)":stars(s.overall)===0?"var(--clay)":"var(--ink-2)"}">${uncertain(ci)?"· · ·":starStr(s.overall)}</span>
+            <span class="tiny">${uncertain(ci)?"not predictable":fitLabel(s.overall)+" day"}</span>
           </div>
         </div>`;
       }).join("")}
@@ -1135,6 +1357,8 @@ function tripDetail(t){
 function warnText(a,f){
   const s=scores(a.date), ci=s.cycle;
   const bits=[];
+  if(ci.phase==="window") bits.push(`your period could start any day between ${D.fmtShort(ci.win.earliest)} and ${D.fmtShort(ci.win.latest)}`);
+  if(ci.phase==="overdue") bits.push(`this is day ${ci.day}, past the longest cycle you have recorded`);
   if(ci.phase==="pms") bits.push(`your predicted PMS window starts around ${D.fmt(D.add(ci.next,-S.settings.pmsDays))}`);
   if(ci.phase==="menstrual") bits.push(`this is day ${ci.day} of your period`);
   if(s.energy<45) bits.push("this is historically one of your lower-energy stretches");
@@ -1168,7 +1392,7 @@ function sparkRow(metric,label){
     <svg class="spark" viewBox="0 0 ${W} ${H}" role="img"
       aria-label="${label} across cycle days 1 to ${L}. Peak day ${peak}, low day ${trough}.">
       <line x1="${PAD}" y1="${Y(50)}" x2="${W-PAD}" y2="${Y(50)}" stroke="var(--line)" stroke-width="1"/>
-      <line x1="${round(X(ci.ov-1),1)}" y1="${PAD-3}" x2="${round(X(ci.ov-1),1)}" y2="${H-PAD}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+      ${ci.ov?`<line x1="${round(X(ci.ov-1),1)}" y1="${PAD-3}" x2="${round(X(ci.ov-1),1)}" y2="${H-PAD}" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>`:""}
       <path d="${area}" fill="var(--viz)" opacity=".10"/>
       <path d="${line}" fill="none" stroke="var(--viz)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       <circle cx="${round(X(peak-1),1)}" cy="${round(Y(vals[peak-1]),1)}" r="4" fill="var(--viz)" stroke="var(--surface)" stroke-width="2"/>
@@ -1176,7 +1400,7 @@ function sparkRow(metric,label){
       ${ci.day<=L?`<line x1="${round(X(ci.day-1),1)}" y1="${PAD-3}" x2="${round(X(ci.day-1),1)}" y2="${H-PAD}" stroke="var(--ink)" stroke-width="1" opacity=".38"/>`:""}
       ${hover}
     </svg>
-    <div class="tiny muted axis"><span>day 1</span><span>ovulation ~${ci.ov}</span><span>day ${L}</span></div>
+    <div class="tiny muted axis"><span>day 1</span><span>${ci.ov?`ovulation ~${ci.ov}`:"days since your period began"}</span><span>day ${L}</span></div>
   </figure>`;
 }
 function contiguousRange(arr,pick){
@@ -1202,6 +1426,21 @@ function insightStatements(){
   const [ea,eb]=contiguousRange(series.energy,"max");
   const [ca,cb]=contiguousRange(series.clarity,"max");
   const learned = n>=8;   // below this the statements are predictions, not observations — say so
+  if(irregular()){
+    // days since the period started, never "cycle day X of Y" — there is no reliable Y
+    const w=`days <b>${wa}–${wb}</b> after your period starts`;
+    if(learned){
+      out.push(`You report more water retention around ${w}.`);
+      out.push(`Your emotional steadiness tends to be lowest around days <b>${sa}–${sb}</b> after your period starts.`);
+      out.push(`Your energy tends to be highest around days <b>${ea}–${eb}</b>.`);
+      out.push(`Your clearest thinking usually falls around days <b>${ca}–${cb}</b> after bleeding begins.`);
+    }else{
+      out.push(`Once you have logged a few weeks, this box will describe <i>your</i> pattern by days since your period starts — not by textbook cycle phases.`);
+      out.push(`The recovery after bleeding is the one stretch that behaves predictably even with irregular cycles: energy and clarity usually climb over the ten days or so after it ends.`);
+      out.push(`Everything past that is where your check-ins do the work. There is no average that can stand in for them here.`);
+    }
+    return {out,n};
+  }
   if(learned){
     out.push(`You tend to experience increased water retention around cycle days <b>${wa}–${wb}</b>.`);
     out.push(`Your emotional stability tends to decrease around days <b>${sa}–${sb}</b>.`);
@@ -1239,6 +1478,7 @@ function viewInsights(){
   const {out,n}=insightStatements();
   const syms=symptomStats();
   const enough=n>=8;
+  const irr=irregular();
 
   return `
   <div class="grid" style="gap:16px">
@@ -1252,8 +1492,17 @@ function viewInsights(){
         <div class="s"><div class="v">${n}</div><div class="k">check-ins logged</div></div>
       </div>
       <hr class="sep">
-      <div class="small"><b>Next periods expected:</b> ${next.map(d=>D.fmt(d,{day:"numeric",month:"short"})).join(" · ")}</div>
-      <div class="tiny muted" style="margin-top:6px">Recent cycles are weighted more heavily than older ones, so the model follows you rather than an average woman.</div>
+      ${irr
+        ? `<div class="small"><b>Next period:</b> ${windowText(cycleInfo(t).win)}</div>
+           <div class="tiny muted" style="margin-top:6px">A range, not a date — ${irregularReason()||"your cycles vary"}. The model uses the median rather than the average, so one unusually long cycle does not drag the whole prediction with it. No ovulation is estimated.</div>`
+        : `<div class="small"><b>Next periods expected:</b> ${next.map(d=>D.fmt(d,{day:"numeric",month:"short"})).join(" · ")}</div>
+           <div class="tiny muted" style="margin-top:6px">Recent cycles are weighted more heavily than older ones, so the model follows you rather than an average woman. Even here the first date is a best guess within a ${cycleStats().spread||2}-day spread.</div>`}
+      <div class="tiny muted" style="margin-top:8px">Mode: <b>${irr?"irregular":"regular"}</b>${(S.settings.mode||"auto")==="auto"?" (detected automatically)":" (set by you)"} — change it under Settings.</div>
+      <hr class="sep">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div class="small muted" style="flex:1;min-width:200px">Taking this to a doctor? The report puts your cycle lengths, the raw dates and your symptom timing on one printable page.</div>
+        <button class="btn" data-route="report">Report for your doctor</button>
+      </div>
     </section>
 
     <section class="card">
@@ -1266,13 +1515,13 @@ function viewInsights(){
     </section>
 
     <section class="card">
-      <div class="eyebrow" style="margin-bottom:14px">Across one cycle (${pred} days)</div>
+      <div class="eyebrow" style="margin-bottom:14px">${irr?`Across ${pred} days from your period starting`:`Across one cycle (${pred} days)`}</div>
       ${sparkRow("energy","Energy")}
       ${sparkRow("clarity","Mental clarity")}
       ${sparkRow("social","Social bandwidth")}
       ${sparkRow("stability","Emotional stability")}
       ${sparkRow("water","Water retention")}
-      <div class="tiny muted">All rows share one 0–100 scale. Filled dot = that row's peak, hollow dot = its low, dashed line = predicted ovulation, solid line = today. Hover any point for the value.</div>
+      <div class="tiny muted">All rows share one 0–100 scale. Filled dot = that row's peak, hollow dot = its low, ${irr?"":"dashed line = predicted ovulation, "}solid line = today. Hover any point for the value.${irr?" The x-axis counts days since your period began — the one anchor that stays true when cycle length does not.":""}</div>
     </section>
 
     <section class="card">
@@ -1312,21 +1561,49 @@ function viewSettings(){
     </section>
 
     <section class="card">
+      <div class="eyebrow" style="margin-bottom:12px">Cycle regularity</div>
+      <p class="small muted" style="margin:0 0 12px">
+        This is about how much your cycle length moves, not about any diagnosis. Someone with PCOS on treatment can cycle like clockwork; someone without it may not.
+        In <b>irregular</b> mode Cyclic stops predicting a single date, stops estimating ovulation entirely, and learns from days since your period started instead of textbook phases.
+      </p>
+      <div class="chips" style="margin-bottom:10px">
+        ${[["auto","Detect automatically"],["regular","Regular"],["irregular","Irregular / PCOS"]].map(([k,l])=>{
+          const on=(S.settings.mode||"auto")===k;
+          return `<button class="chip" data-mode="${k}" style="${on?"border-color:var(--ink);background:var(--surface-2);font-weight:600":""}">${l}</button>`;
+        }).join("")}
+      </div>
+      <div class="note ${irregular()?"warn":""}">
+        Currently running in <b>${irregular()?"irregular":"regular"}</b> mode.
+        ${(S.settings.mode||"auto")==="auto"
+          ? (cycleStats().n<2
+              ? "Not enough recorded cycles yet to tell — it will decide once you have logged two, and say why."
+              : (irregular()
+                  ? `Chosen because ${irregularReason()}.`
+                  : `Your cycles sit within ${cycleStats().spread} day${cycleStats().spread===1?"":"s"} of each other, which is steady enough to predict properly.`))
+          : "Set by you. Switching back to automatic hands the decision to your recorded data."}
+      </div>
+      <div class="tiny muted" style="margin-top:10px">Switching modes only changes how things are shown and predicted. Nothing you have logged is altered or lost, and you can switch back at any time.</div>
+    </section>
+
+    <section class="card">
       <div class="eyebrow" style="margin-bottom:12px">Model settings</div>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
         <label class="fld"><span>Bleeding days</span><input type="number" min="1" max="10" id="set-bleed" value="${S.settings.bleedDays}"></label>
-        <label class="fld"><span>Luteal phase length</span><input type="number" min="9" max="18" id="set-luteal" value="${S.settings.lutealDays}"></label>
-        <label class="fld"><span>PMS window (days)</span><input type="number" min="1" max="12" id="set-pms" value="${S.settings.pmsDays}"></label>
-        <label class="fld"><span>Assumed cycle length</span><input type="number" min="19" max="45" id="set-assumed" value="${S.settings.assumedLength}"></label>
+        <label class="fld" style="${irregular()?"opacity:.45":""}"><span>Luteal phase length${irregular()?" (unused in irregular mode)":""}</span><input type="number" min="9" max="18" id="set-luteal" value="${S.settings.lutealDays}"></label>
+        <label class="fld" style="${irregular()?"opacity:.45":""}"><span>PMS window (days)${irregular()?" (unused in irregular mode)":""}</span><input type="number" min="1" max="12" id="set-pms" value="${S.settings.pmsDays}"></label>
+        <label class="fld"><span>Assumed cycle length</span><input type="number" min="19" max="120" id="set-assumed" value="${S.settings.assumedLength}"></label>
       </div>
       <div style="margin-top:12px"><button class="btn" data-savesettings="1">Save</button></div>
-      <div class="tiny muted" style="margin-top:10px">Ovulation is estimated as <i>next period minus luteal phase</i>, not "day 14" — that matters when your cycles run short. The assumed length is only used until two periods are recorded; after that the app measures your real cycles.</div>
+      <div class="tiny muted" style="margin-top:10px">${irregular()
+        ? "In irregular mode no ovulation is estimated, so the luteal and PMS settings do nothing — the forecast is built from days since your period started and from your own check-ins."
+        : "Ovulation is estimated as <i>next period minus luteal phase</i>, not \"day 14\" — that matters when your cycles run short."} The assumed length is only used until two periods are recorded; after that the app measures your real cycles.</div>
     </section>
 
     <section class="card">
       <div class="eyebrow" style="margin-bottom:12px">Your data</div>
       <p class="small muted" style="margin:0 0 12px">Everything stays in this browser. Nothing is uploaded anywhere — the app makes no network requests at all.</p>
       <div class="chips">
+        <button class="btn sm" data-route="report">Report for your doctor</button>
         <button class="btn sm" data-export="1">Export JSON backup</button>
         <button class="btn sm" data-import="1">Import backup</button>
         <button class="btn sm danger" data-reset="1">Reset to seed data</button>
@@ -1436,8 +1713,17 @@ function viewWelcome(){
     <p class="small muted" style="margin:0">Cyclic works out your phases from your own history rather than from a textbook average. To begin it needs one thing: the first day of your most recent period. Everything else it estimates, and then corrects itself as you record more.</p>
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">
       <label class="fld"><span>First day of your last period</span><input type="date" id="ob-date"></label>
-      <label class="fld"><span>Typical cycle length (days)</span><input type="number" id="ob-len" min="19" max="45" value="28"></label>
+      <label class="fld"><span>Typical cycle length (days)</span><input type="number" id="ob-len" min="19" max="120" value="28"></label>
     </div>
+    <label class="fld" style="margin-top:12px">
+      <span>How settled is your cycle?</span>
+      <select id="ob-mode">
+        <option value="auto">I'm not sure — work it out from my data</option>
+        <option value="regular">Fairly regular, within a few days</option>
+        <option value="irregular">Irregular — it varies a lot, or I have PCOS</option>
+      </select>
+    </label>
+    <p class="tiny muted" style="margin:8px 0 0">Choosing irregular turns off ovulation estimates and replaces predicted dates with ranges, because averaging variable cycles produces confident nonsense. You can change this later, and Cyclic will adjust on its own as it sees your real cycles.</p>
     <div style="margin-top:18px"><button class="btn primary" data-onboard="1">Start</button></div>
     <hr class="sep">
     <p class="tiny muted" style="margin:0">If you know earlier period dates, add them afterwards under Settings — the more cycles it has, the sharper the prediction. Everything stays in this browser; the app makes no network requests at all. It is a planning tool, not a medical device and not a contraceptive method.</p>
@@ -1445,6 +1731,168 @@ function viewWelcome(){
 }
 
 /* ---------------- render + events ---------------- */
+/* ---------------- DOCTOR REPORT ----------------
+   Built as a printable page rather than a generated PDF file: "Print → Save as
+   PDF" exists on every phone and desktop, needs no library, and keeps the app a
+   single offline file. What a clinician actually wants is here — cycle lengths
+   over time against the FIGO normal band, the raw period log, and symptom
+   timing — not a wellness summary. */
+
+const FIGO_MIN=24, FIGO_MAX=38;   // FIGO: normal menstrual frequency 24–38 days
+
+function reportRows(){
+  const p=[...S.periods].filter(D.valid).sort();
+  const rows=[];
+  for(let i=0;i<p.length;i++){
+    const len=i<p.length-1 ? D.diff(p[i],p[i+1]) : null;
+    rows.push({date:p[i], len, flag: len===null?"" : len<FIGO_MIN?"short" : len>FIGO_MAX?"long" : ""});
+  }
+  return rows;
+}
+function checkinTable(){
+  const buckets={};
+  for(const [date,c] of Object.entries(S.checkins)){
+    if(!D.valid(date)) continue;
+    const ci=cycleInfo(date);
+    const b=Math.floor((ci.day-1)/5);
+    (buckets[b]=buckets[b]||[]).push(c);
+  }
+  return Object.entries(buckets).sort((a,b)=>a[0]-b[0]).map(([b,arr])=>{
+    const avg=k=>round(arr.reduce((s,c)=>s+(Number(c[k])||0),0)/arr.length,1);
+    return {label:`${b*5+1}–${b*5+5}`, n:arr.length,
+            energy:avg("energy"), mood:avg("mood"), anxiety:avg("anxiety"),
+            focus:avg("focus"), social:avg("social"), water:avg("water")};
+  });
+}
+// Change over time, one series: a line with point markers, plotted against the
+// clinical reference band. No legend — the heading names the series.
+function cycleLengthChart(){
+  const rows=reportRows().filter(r=>r.len!==null);
+  if(rows.length<2) return `<p class="small muted">At least two recorded periods are needed to plot cycle length.</p>`;
+  const W=680,H=210,L=34,R=16,T=14,B=30;
+  const vals=rows.map(r=>r.len);
+  const yMax=Math.max(FIGO_MAX+6,...vals)+4, yMin=Math.max(0,Math.min(FIGO_MIN-6,...vals)-4);
+  const X=i=>L+(rows.length===1?0:(i/(rows.length-1))*(W-L-R));
+  const Y=v=>T+(1-(v-yMin)/(yMax-yMin))*(H-T-B);
+  const ticks=[];
+  for(let v=Math.ceil(yMin/10)*10; v<=yMax; v+=10) ticks.push(v);
+  const iMin=vals.indexOf(Math.min(...vals)), iMax=vals.indexOf(Math.max(...vals));
+  return `
+  <svg class="rchart" viewBox="0 0 ${W} ${H}" role="img"
+       aria-label="Cycle length in days for each recorded cycle, against the FIGO normal band of ${FIGO_MIN} to ${FIGO_MAX} days.">
+    <rect x="${L}" y="${round(Y(FIGO_MAX),1)}" width="${W-L-R}" height="${round(Y(FIGO_MIN)-Y(FIGO_MAX),1)}"
+          fill="#000" opacity=".055"/>
+    ${ticks.map(v=>`<g><line x1="${L}" y1="${round(Y(v),1)}" x2="${W-R}" y2="${round(Y(v),1)}" stroke="#000" opacity=".10" stroke-width="1"/>
+       <text x="${L-6}" y="${round(Y(v)+3.5,1)}" text-anchor="end" font-size="10" fill="#666">${v}</text></g>`).join("")}
+    <polyline fill="none" stroke="#1B1917" stroke-width="2" stroke-linejoin="round"
+      points="${rows.map((r,i)=>`${round(X(i),1)},${round(Y(r.len),1)}`).join(" ")}"/>
+    ${rows.map((r,i)=>`<circle cx="${round(X(i),1)}" cy="${round(Y(r.len),1)}" r="3.5"
+        fill="${r.flag?"#fff":"#1B1917"}" stroke="#1B1917" stroke-width="2"><title>${D.fmt(r.date)}: ${r.len} days</title></circle>`).join("")}
+    ${[iMin,iMax].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${round(X(i),1)}" y="${round(Y(vals[i])-9,1)}"
+        text-anchor="middle" font-size="10.5" fill="#1B1917">${vals[i]}</text>`).join("")}
+    ${rows.map((r,i)=>{
+      const anchor = i===0?"start" : i===rows.length-1?"end" : "middle";
+      return `<text x="${round(X(i),1)}" y="${H-10}" text-anchor="${anchor}" font-size="9.5" fill="#666">${D.fmtShort(r.date)}</text>`;
+    }).join("")}
+  </svg>
+  <p class="tiny muted" style="margin:4px 0 0">Each point is one completed cycle, dated by the day it began. The shaded band marks the FIGO normal range of ${FIGO_MIN}–${FIGO_MAX} days; hollow points fall outside it.</p>`;
+}
+
+function viewReport(){
+  const st=cycleStats(), rows=reportRows(), tbl=checkinTable(), syms=symptomStats();
+  const p=[...S.periods].filter(D.valid).sort();
+  const nCk=Object.keys(S.checkins).length;
+  const outside=rows.filter(r=>r.flag).length;
+  const sinceLast=p.length?D.diff(p[p.length-1],D.today()):null;
+  const R=S.report||{};
+  return `
+  <div class="report">
+    <div class="no-print" style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+      <button class="btn sm" data-route="insights">‹ Back</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm primary" data-print="1">Print / Save as PDF</button>
+      </div>
+    </div>
+    <div class="no-print note" style="margin-bottom:18px">
+      <b>How to get a PDF.</b> Tap <i>Print</i>, then choose <i>Save as PDF</i> — on an iPhone pinch outwards on the preview first, then use the share button. Nothing is uploaded; the file is produced by your own device.
+    </div>
+
+    <section class="card rsec">
+      <div class="rhead">
+        <div>
+          <h2 style="font-family:var(--serif);font-size:24px;font-weight:400">Cycle report</h2>
+          <div class="small muted">Generated ${D.fmt(D.today(),{day:"numeric",month:"long",year:"numeric"})}${p.length?` · covering ${D.fmt(p[0],{day:"numeric",month:"short",year:"numeric"})} to ${D.fmt(p[p.length-1],{day:"numeric",month:"short",year:"numeric"})}`:""}</div>
+        </div>
+        <div class="small muted" style="text-align:right">Self-recorded data<br>Cyclic</div>
+      </div>
+
+      <div class="rgrid">
+        <div><span class="k">Cycles recorded</span><span class="v">${st.n||0}</span></div>
+        <div><span class="k">Median length</span><span class="v">${st.med??"—"} d</span></div>
+        <div><span class="k">Shortest – longest</span><span class="v">${st.n?`${st.min} – ${st.max} d`:"—"}</span></div>
+        <div><span class="k">Spread</span><span class="v">${st.n?`${st.spread} d`:"—"}</span></div>
+        <div><span class="k">Outside 24–38 d</span><span class="v">${outside} of ${rows.filter(r=>r.len!==null).length}</span></div>
+        <div><span class="k">Days since last onset</span><span class="v">${sinceLast??"—"}</span></div>
+        <div><span class="k">Daily records</span><span class="v">${nCk}</span></div>
+        <div><span class="k">Bleeding days reported</span><span class="v">${S.settings.bleedDays}</span></div>
+      </div>
+      ${st.n? `<p class="small" style="margin:14px 0 0">
+        ${outside? `<b>${outside}</b> of ${rows.filter(r=>r.len!==null).length} recorded cycles fell outside the FIGO normal range of 24–38 days${st.max>FIGO_MAX?`, the longest being ${st.max} days`:""}.`
+                 : `All recorded cycles fell within the FIGO normal range of 24–38 days.`}
+        ${st.spread>=14?` Cycle length varied by ${st.spread} days between the shortest and longest.`:""}
+        ${sinceLast!==null&&st.med&&sinceLast>st.max?` No onset has been recorded for ${sinceLast} days, which is longer than any cycle in this record.`:""}
+      </p>`:""}
+    </section>
+
+    <section class="card rsec">
+      <h3 class="rtitle">Cycle length over time</h3>
+      ${cycleLengthChart()}
+    </section>
+
+    <section class="card rsec">
+      <h3 class="rtitle">Recorded period onsets</h3>
+      <div class="rscroll"><table class="rtable">
+        <thead><tr><th>First day of bleeding</th><th>Cycle length</th><th></th></tr></thead>
+        <tbody>
+          ${rows.slice().reverse().map(r=>`<tr>
+            <td>${D.fmt(r.date,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}</td>
+            <td>${r.len===null?"<i>current</i>":r.len+" days"}</td>
+            <td class="muted">${r.flag==="long"?"above 38 d":r.flag==="short"?"below 24 d":""}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table></div>
+      ${rows.length?"":`<p class="small muted">No periods recorded yet.</p>`}
+    </section>
+
+    <section class="card rsec">
+      <h3 class="rtitle">Reported symptoms</h3>
+      ${syms.length? `<div class="rscroll"><table class="rtable">
+        <thead><tr><th>Symptom</th><th>Times</th><th>Share of records</th><th>Typical cycle day</th><th>Range</th></tr></thead>
+        <tbody>${syms.map(s=>`<tr><td>${esc(s.sym)}</td><td>${s.n}</td>
+          <td>${nCk?Math.round(s.n/nCk*100):0}%</td><td>day ${s.avg}</td><td>day ${s.lo}–${s.hi}</td></tr>`).join("")}</tbody>
+      </table></div>` : `<p class="small muted">No symptoms recorded yet.</p>`}
+    </section>
+
+    <section class="card rsec">
+      <h3 class="rtitle">Daily self-reports by cycle day</h3>
+      ${tbl.length? `<div class="rscroll"><table class="rtable">
+        <thead><tr><th>Cycle day</th><th>n</th><th>Energy</th><th>Mood</th><th>Anxiety</th><th>Focus</th><th>Social</th><th>Water ret.</th></tr></thead>
+        <tbody>${tbl.map(r=>`<tr><td>${r.label}</td><td>${r.n}</td><td>${r.energy}</td><td>${r.mood}</td>
+          <td>${r.anxiety}</td><td>${r.focus}</td><td>${r.social}</td><td>${r.water}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="tiny muted" style="margin:6px 0 0">Self-rated 1–5, averaged. Higher anxiety and higher water retention mean more of it; the others mean more is better.</p>`
+      : `<p class="small muted">No daily records yet.</p>`}
+    </section>
+
+    <section class="card rsec">
+      <h3 class="rtitle">Notes and questions</h3>
+      <div class="rnote" contenteditable="true" data-field="notes" data-ph="What you want to raise at the appointment — write here before printing.">${esc(R.notes||"")}</div>
+    </section>
+
+    <p class="tiny muted rfoot">This is a self-recorded log produced by Cyclic, a personal planning tool. It is not a medical record, contains no clinical measurements, and makes no diagnosis. Cycle-length reference range: FIGO, normal menstrual frequency 24–38 days.</p>
+  </div>`;
+}
+
 function render(){
   renderNav(); renderBanner();
   const v=$("#view");
@@ -1454,6 +1902,7 @@ function render(){
     : route==="calendar"?viewCalendar()
     : route==="trips"?viewTrips()
     : route==="insights"?viewInsights()
+    : route==="report"?viewReport()
     : viewSettings();
   if(drawerDate) renderDrawer();
 }
@@ -1463,11 +1912,12 @@ document.addEventListener("click",ev=>{
   const t=ev.target.closest("[data-route],[data-day],[data-mon],[data-layer],[data-newevent],[data-close],"+
     "[data-addevent],[data-delevent],[data-moveevent],[data-savecheckin],[data-delcheckin],[data-period],"+
     "[data-newtrip],[data-savetrip],[data-opentrip],[data-deltrip],[data-addact],[data-delact],[data-move],[data-shifttrip],"+
-    "[data-onboard],[data-addperiod],[data-delperiod],[data-savesettings],[data-export],[data-import],[data-reset],[data-wipe]");
+    "[data-onboard],[data-mode],[data-print],[data-addperiod],[data-delperiod],[data-savesettings],[data-export],[data-import],[data-reset],[data-wipe]");
   if(!t) return;
   const g=k=>t.getAttribute("data-"+k);
 
   if(g("route")!==null){ go(g("route")); return; }
+  if(g("print")!==null){ window.print(); return; }
   if(g("close")!==null){ closeDay(); return; }
 
   if(g("delact")!==null){
@@ -1549,11 +1999,16 @@ document.addEventListener("click",ev=>{
     a.date=g("to"); commit(); toast("Moved to "+D.fmt(g("to"))); return;
   }
 
+  if(g("mode")!==null){
+    S.settings.mode=g("mode"); resetPersonal(); commit();
+    toast(irregular()?"Irregular mode on — no ovulation is predicted":"Regular mode on"); return;
+  }
   if(g("onboard")!==null){
     const d=$("#ob-date").value;
     if(!D.valid(d)) return toast("Pick the day your last period started");
     if(d>D.today()) return toast("That date is in the future");
-    S.settings.assumedLength=clamp(Number($("#ob-len").value)||28,19,45);
+    S.settings.assumedLength=clamp(Number($("#ob-len").value)||28,19,120);
+    S.settings.mode=$("#ob-mode").value||"auto";
     S.periods=[d]; route="today"; commit(); return;
   }
   if(g("addperiod")!==null){
@@ -1567,7 +2022,7 @@ document.addEventListener("click",ev=>{
     S.settings.bleedDays=clamp(Number($("#set-bleed").value)||5,1,10);
     S.settings.lutealDays=clamp(Number($("#set-luteal").value)||14,9,18);
     S.settings.pmsDays=clamp(Number($("#set-pms").value)||5,1,12);
-    S.settings.assumedLength=clamp(Number($("#set-assumed").value)||28,19,45);
+    S.settings.assumedLength=clamp(Number($("#set-assumed").value)||28,19,120);
     commit(); toast("Settings saved"); return;
   }
   if(g("export")!==null){
@@ -1604,6 +2059,15 @@ document.addEventListener("change",ev=>{
     fr.readAsText(ev.target.files[0]);
   }
 });
+// report notes: keep what was typed, without re-rendering the field under the cursor
+document.addEventListener("focusout",ev=>{
+  const f=ev.target.getAttribute?.("data-field");
+  if(!f) return;
+  S.report=S.report||{};
+  S.report[f]=ev.target.innerText.trim().slice(0,4000);
+  save();
+});
+
 $("#scrim").addEventListener("click",closeDay);
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeDay(); });
 
